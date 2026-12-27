@@ -1,0 +1,65 @@
+{
+  "name": "wash-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Сайт сервиса по ремонту стиральных машин в Бишкеке",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0 <25",
+    "npm": ">=11"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "start": "node server/index.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "astro check && tsc --noEmit",
+    "test:unit": "vitest run --project unit",
+    "test:build": "vitest run --project build",
+    "test:e2e": "playwright test",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "check:launch": "node scripts/check-launch.ts",
+    "check:ads": "node scripts/check-ads.ts",
+    "og": "node scripts/og-images.ts",
+    "build:test": "node scripts/build-production.mjs",
+    "verify": "npm run format:check && npm run lint && npm run typecheck && npm run check:ads && npm run test:unit && npm run build:test && npm run test:build && npm run test:e2e && npm run lighthouse"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "compression": "^1.8.2",
+    "nodemailer": "^11.4.1",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@lhci/cli": "^0.18.0",
+    "@playwright/test": "^1.66.1",
+    "@types/compression": "^1.8.1",
+    "@types/node": "^24.19.5",
+    "@types/nodemailer": "^8.0.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^1.7.0",
+    "globals": "^17.15.1",
+    "html-validate": "^11.30.0",
+    "node-html-parser": "^9.0.23",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "svgo": {
+      "css-select": "^7.0.0",
+      "css-what": "^8.0.0"
+    }
+  }
+}
