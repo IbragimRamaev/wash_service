@@ -1,0 +1,42 @@
+---
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+import Icon from './Icon.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { t, facts } = pageContext(lang);
+---
+
+<section
+  class="mobile-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 gap-2 border-t border-line bg-paper px-3 pt-2 md:hidden"
+  aria-label={t.quickContact}
+>
+  <a
+    class="btn btn-call px-2"
+    href={facts.phoneHref}
+    data-track="call_click"
+    data-place="mobile_bar"
+  >
+    <Icon name="phone" />
+    {t.callShort}
+  </a>
+  <a
+    class="btn btn-line px-2"
+    href={facts.whatsappHref}
+    data-track="whatsapp_click"
+    data-place="mobile_bar"
+  >
+    <Icon name="whatsapp" />
+    {t.whatsappShort}
+  </a>
+</section>
+
+<style>
+  .mobile-bar {
+    padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
+  }
+  /* Пока человек печатает, панель не отнимает место у формы и клавиатуры. */
+  :global(body:has(.field:focus)) .mobile-bar {
+    display: none;
+  }
+</style>

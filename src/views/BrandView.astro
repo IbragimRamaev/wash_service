@@ -1,0 +1,118 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import BrandPicker from '@/components/BrandPicker.astro';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ContactButtons from '@/components/ContactButtons.astro';
+import Faq from '@/components/Faq.astro';
+import FaultPicker from '@/components/FaultPicker.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  data: CollectionEntry<'brands'>['data'];
+}
+
+const { lang, slug, data } = Astro.props;
+const { t } = pageContext(lang);
+---
+
+<div class="wrap py-6 md:py-10">
+  <Breadcrumbs lang={lang} current={data.name} />
+  <h1>{data.h1}</h1>
+  <p class="prose-col mt-5 mb-6 md:text-xl">{data.lead}</p>
+  <ContactButtons lang={lang} place="hero" />
+  <p class="prose-col mt-6 text-base text-soft">{t.independent}</p>
+
+  <section class="mt-12" aria-labelledby="typical">
+    <h2 id="typical" class="mb-5">
+      {t.brand.typical}
+    </h2>
+    <dl class="grid gap-x-10 border-t border-line md:grid-cols-2">
+      {data.typical.map((item) => (
+        <div class="border-b border-line py-4">
+          <dt class="font-semibold">{item.title}</dt>
+          <dd>{item.text}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="mt-12" aria-labelledby="codes">
+    <h2 id="codes" class="mb-3">
+      {t.brand.codes}
+    </h2>
+    <p class="prose-col mb-5">{data.codesIntro}</p>
+    {data.codes.length > 0 && (
+      <Fragment>
+        <table class="w-full border-t-2 border-ink text-left">
+          <thead class="hidden md:table-header-group">
+            <tr class="border-b border-line text-base text-soft">
+              <th scope="col" class="py-3 pr-4 font-normal">
+                {t.brand.code}
+              </th>
+              <th scope="col" class="py-3 pr-4 font-normal">
+                {t.brand.meaning}
+              </th>
+              <th scope="col" class="py-3 font-normal">
+                {t.brand.action}
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.codes.map((row) => (
+              <tr class="block border-b border-line py-3 md:table-row md:py-0">
+                <th
+                  scope="row"
+                  class="block text-lg font-bold text-deep tabular-nums md:table-cell md:w-40 md:py-3 md:pr-4"
+                >
+                  {row.code}
+                </th>
+                <td class="block font-semibold md:table-cell md:w-[36%] md:py-3 md:pr-4 md:font-normal">
+                  {row.meaning}
+                </td>
+                <td class="block md:table-cell md:py-3">{row.action}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="prose-col mt-4 text-base text-soft">
+          {t.brand.codesNote}{' '}
+          <a class="link" href={data.codesSource} rel="noopener">
+            {t.brand.codesSource}
+          </a>
+        </p>
+      </Fragment>
+    )}
+  </section>
+
+  <section class="mt-12" aria-labelledby="care">
+    <h2 id="care" class="mb-3">
+      {t.brand.care}
+    </h2>
+    <p class="prose-col">{data.care}</p>
+  </section>
+
+  <section class="mt-12" aria-labelledby="brand-faults">
+    <h2 id="brand-faults" class="mb-5">
+      {t.brand.faults}
+    </h2>
+    <FaultPicker lang={lang} only={data.relatedFaults} />
+  </section>
+
+  <div class="mt-12 grid items-start gap-10 lg:grid-cols-2">
+    <Faq lang={lang} title={t.brand.faq} items={data.faq} />
+    <div class="rounded-md bg-mist p-5">
+      <LeadForm lang={lang} path={`/${slug}/`} />
+    </div>
+  </div>
+
+  <section class="mt-14" aria-labelledby="other-brands">
+    <h2 id="other-brands" class="mb-5">
+      {t.brand.others}
+    </h2>
+    <BrandPicker lang={lang} except={slug} />
+  </section>
+</div>

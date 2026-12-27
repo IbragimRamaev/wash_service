@@ -1,0 +1,38 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import type { PhotoSlot } from '@/config/business.schema.ts';
+import { business } from '@/config/business.ts';
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+
+interface Props {
+  slot: PhotoSlot;
+  lang: Lang;
+}
+
+const { slot, lang } = Astro.props;
+const { t } = pageContext(lang);
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/photos/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const photo = business.photos[slot];
+const image = photo && files[`/src/assets/photos/${photo.file}`]?.default;
+if (photo && !image) throw new Error(`Нет файла src/assets/photos/${photo.file}`);
+---
+
+{photo && image && (
+  <Image
+    class="aspect-[4/3] w-full rounded-md object-cover"
+    src={image}
+    alt={photo.alt[lang]}
+    widths={[360, 720, 1080]}
+    sizes="(min-width: 768px) 33vw, 100vw"
+  />
+)}
+{!photo && import.meta.env.DEV && (
+  <div class="todo grid aspect-[4/3] place-items-center rounded-md p-4 text-center">
+    {t.photoSlot}: {slot} (docs/photos.md)
+  </div>
+)}

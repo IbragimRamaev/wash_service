@@ -1,4 +1,5 @@
-import type { Attribution, LeadInput } from './schema.ts';
+import type { Attribution } from './attribution-keys.ts';
+import type { LeadInput } from './schema.ts';
 
 export interface Lead extends LeadInput {
   id: string;

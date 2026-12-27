@@ -1,0 +1,69 @@
+---
+import type { RepairId } from '@/config/business.schema.ts';
+import type { Lang } from '@/i18n/ui.ts';
+import { getRepairs } from '@/lib/content.ts';
+import { pageContext } from '@/lib/page.ts';
+import RichText from './RichText.astro';
+
+interface Props {
+  lang: Lang;
+  repairs?: readonly RepairId[];
+}
+
+const { lang, repairs } = Astro.props;
+const { t, facts } = pageContext(lang);
+const texts = await getRepairs(lang);
+const isRepairId = (id: string): id is RepairId => id in texts;
+const ids = repairs ?? Object.keys(texts).filter(isRepairId);
+---
+
+<table class="price-table w-full border-t-2 border-ink text-left">
+  <caption class="mb-3 text-left text-base text-soft">{t.price.caption}</caption>
+  <thead class="hidden md:table-header-group">
+    <tr class="border-b border-line text-base text-soft">
+      <th scope="col" class="py-3 pr-4 font-normal">
+        {t.price.work}
+      </th>
+      <th scope="col" class="py-3 pr-4 font-normal">
+        {t.price.from}
+      </th>
+      <th scope="col" class="py-3 font-normal">
+        {t.price.depends}
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {ids.map((id) => (
+      <tr class="block border-b border-line py-3 md:table-row md:py-0">
+        <th scope="row" class="block font-semibold md:table-cell md:w-[38%] md:py-3 md:pr-4">
+          {texts[id].name}
+        </th>
+        <td class="block font-semibold text-deep tabular-nums md:table-cell md:py-3 md:pr-4 md:whitespace-nowrap">
+          <RichText text={facts.repairFrom(id)} lang={lang} />
+        </td>
+        <td class="block text-base text-soft md:table-cell md:py-3">
+          <span class="sr-only md:hidden">{t.price.depends}: </span>
+          {texts[id].depends}
+        </td>
+      </tr>
+    ))}
+  </tbody>
+</table>
+
+<dl class="mt-6 grid gap-x-10 gap-y-4 rounded-md bg-mist p-5 sm:grid-cols-2">
+  <div>
+    <dt class="text-soft">{t.price.visit}</dt>
+    <dd class="text-xl font-bold tabular-nums">
+      <RichText text={facts.visitPrice} lang={lang} />
+    </dd>
+  </div>
+  <div>
+    <dt class="text-soft">{t.price.diagnostics}</dt>
+    <dd class="text-xl font-bold tabular-nums">
+      <RichText text={facts.diagnosticsPrice} lang={lang} />
+    </dd>
+    <dd class="text-base">
+      <RichText text={facts.diagnosticsRule} lang={lang} />
+    </dd>
+  </div>
+</dl>

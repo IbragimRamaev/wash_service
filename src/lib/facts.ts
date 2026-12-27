@@ -16,8 +16,11 @@ export function createFacts(business: Business, lang: Lang) {
     return [t.price.from_, amount, t.price.currency].filter(Boolean).join('\u00a0');
   };
   const months = (value: number | string): string => {
-    if (typeof value === 'string' || lang === 'ky') return `${value}\u00a0${lang === 'ky' ? 'ай' : 'мес.'}`;
-    const form = { one: 'месяц', few: 'месяца' }[new Intl.PluralRules('ru').select(value) as string];
+    if (typeof value === 'string' || lang === 'ky')
+      return `${value}\u00a0${lang === 'ky' ? 'ай' : 'мес.'}`;
+    const form = { one: 'месяц', few: 'месяца' }[
+      new Intl.PluralRules('ru').select(value) as string
+    ];
     return `${value}\u00a0${form ?? 'месяцев'}`;
   };
 
@@ -50,7 +53,8 @@ export function createFacts(business: Business, lang: Lang) {
     hours: `${daysText}, ${opens}–${closes}`,
     visitPrice: som(business.prices.visit),
     diagnosticsPrice: som(business.prices.diagnostics),
-    diagnosticsRule: typeof rule === 'string' ? rule : rule ? t.price.diagnosticsFree : t.price.diagnosticsPaid,
+    diagnosticsRule:
+      typeof rule === 'string' ? rule : rule ? t.price.diagnosticsFree : t.price.diagnosticsPaid,
     minPrice: somFrom(minPrice),
     repairFrom: (id: keyof Business['prices']['repairsFrom']) =>
       somFrom(business.prices.repairsFrom[id]),

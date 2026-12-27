@@ -1,0 +1,79 @@
+---
+import { business } from '@/config/business.ts';
+import { langs } from '@/i18n/ui.ts';
+import Base from '@/layouts/Base.astro';
+import { langParam, listBrands, listPages, listFaults, type PageType } from '@/lib/content.ts';
+import { pageContext, type PageMeta } from '@/lib/page.ts';
+import { breadcrumbNode, localBusinessNode, serviceNode } from '@/lib/seo/jsonld.ts';
+import { canonicalUrl } from '@/lib/seo/urls.ts';
+import BrandView from '@/views/BrandView.astro';
+import FaultView from '@/views/FaultView.astro';
+import PageView from '@/views/PageView.astro';
+
+export async function getStaticPaths() {
+  const perLang = await Promise.all(
+    langs.map(async (lang) => [
+      ...(await listFaults(lang)).map(({ slug, data }) => ({
+        params: { lang: langParam(lang), slug },
+        props: { kind: 'fault' as const, lang, slug, data },
+      })),
+      ...(await listBrands(lang)).map(({ slug, data }) => ({
+        params: { lang: langParam(lang), slug },
+        props: { kind: 'brand' as const, lang, slug, data },
+      })),
+      ...(await listPages(lang)).map(({ slug, data }) => ({
+        params: { lang: langParam(lang), slug },
+        props: { kind: 'page' as const, lang, slug, data },
+      })),
+    ]),
+  );
+  return perLang.flat();
+}
+
+const pageTypes: Record<string, PageType> = {
+  ceny: 'prices',
+  'o-servise': 'about',
+  garantiya: 'warranty',
+  kontakty: 'contacts',
+  politika: 'legal',
+  usloviya: 'legal',
+  spasibo: 'thanks',
+};
+
+const { props } = Astro;
+const { lang, slug, data } = props;
+const { t, origin, fill } = pageContext(lang);
+const path = `/${slug}/`;
+const url = canonicalUrl(path, lang, origin);
+
+const type = props.kind === 'page' ? pageTypes[slug] : props.kind;
+if (!type) throw new Error(`Укажите тип страницы ${slug} в pageTypes`);
+
+const crumb =
+  props.kind === 'fault' ? props.data.card : props.kind === 'brand' ? props.data.name : data.h1;
+const meta: PageMeta = {
+  lang,
+  path,
+  type,
+  title: data.title,
+  description: fill(data.description),
+  h1: data.h1,
+  indexable: props.kind !== 'page' || props.data.indexable,
+};
+const jsonLd = [
+  breadcrumbNode([
+    { name: t.home, url: canonicalUrl('/', lang, origin) },
+    { name: crumb, url },
+  ]),
+];
+if (props.kind !== 'page') {
+  jsonLd.push(serviceNode(business, lang, { name: data.h1, description: data.lead, url }, origin));
+}
+if (type === 'contacts') jsonLd.push(localBusinessNode(business, lang, origin));
+---
+
+<Base meta={meta} jsonLd={type === 'thanks' ? [] : jsonLd}>
+  {props.kind === 'fault' && <FaultView lang={lang} slug={slug} data={props.data} />}
+  {props.kind === 'brand' && <BrandView lang={lang} slug={slug} data={props.data} />}
+  {props.kind === 'page' && <PageView lang={lang} slug={slug} data={props.data} />}
+</Base>

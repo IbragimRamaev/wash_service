@@ -1,12 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { deliverLead, type DeliveryOptions } from './deliver.ts';
 import { renderFallbackPage } from './fallback-page.ts';
+import { attributionKeys, type Attribution } from './attribution-keys.ts';
 import {
-  attributionKeys,
   HONEYPOT_FIELD,
   MIN_FILL_MS,
   validateLead,
-  type Attribution,
   type LeadErrorCode,
   type LeadResponse,
 } from './schema.ts';

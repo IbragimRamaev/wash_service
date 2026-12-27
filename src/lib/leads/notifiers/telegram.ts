@@ -35,8 +35,7 @@ export class TelegramNotifier implements LeadNotifier {
       signal,
     });
     const body: unknown = await response.json().catch(() => null);
-    const confirmed =
-      typeof body === 'object' && body !== null && 'ok' in body && body.ok === true;
+    const confirmed = typeof body === 'object' && body !== null && 'ok' in body && body.ok === true;
     if (response.ok && confirmed) return;
     // Текст ответа не включаем: он может содержать данные заявки.
     const message = `telegram_http_${response.status}`;

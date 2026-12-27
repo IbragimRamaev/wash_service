@@ -17,19 +17,6 @@ export const issueIds = [
 ] as const;
 export type IssueId = (typeof issueIds)[number];
 
-export const attributionKeys = [
-  'utm_source',
-  'utm_medium',
-  'utm_campaign',
-  'utm_term',
-  'utm_content',
-  'gclid',
-  'gbraid',
-  'wbraid',
-] as const;
-export type AttributionKey = (typeof attributionKeys)[number];
-export type Attribution = Partial<Record<AttributionKey, string>>;
-
 const text = (max: number, code: string) =>
   z._default(z.string().check(z.trim(), z.maxLength(max, code)), '');
 
@@ -92,5 +79,4 @@ export type LeadErrorCode =
   | 'delivery';
 
 export type LeadResponse =
-  | { ok: true; id: string }
-  | { ok: false; error: LeadErrorCode; fields?: FieldErrors };
+  { ok: true; id: string } | { ok: false; error: LeadErrorCode; fields?: FieldErrors };

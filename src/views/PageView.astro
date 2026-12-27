@@ -1,0 +1,80 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Breadcrumbs from '@/components/Breadcrumbs.astro';
+import ContactBlock from '@/components/ContactBlock.astro';
+import Faq from '@/components/Faq.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import PhotoSlot from '@/components/PhotoSlot.astro';
+import PriceTable from '@/components/PriceTable.astro';
+import RichText from '@/components/RichText.astro';
+import { photoSlots } from '@/config/business.schema.ts';
+import { business } from '@/config/business.ts';
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+
+interface Props {
+  lang: Lang;
+  slug: string;
+  data: CollectionEntry<'pages'>['data'];
+}
+
+const { lang, slug, data } = Astro.props;
+const { t } = pageContext(lang);
+const has = (block: (typeof data.blocks)[number]) => data.blocks.includes(block);
+const showPhotos =
+  has('photos') && (import.meta.env.DEV || Object.keys(business.photos).length > 0);
+---
+
+<div class="wrap py-6 md:py-10">
+  <Breadcrumbs lang={lang} current={data.h1} />
+  <h1>{data.h1}</h1>
+  <p class="prose-col mt-5 md:text-xl">
+    <RichText text={data.lead} lang={lang} />
+  </p>
+
+  {has('prices') && (
+    <div class="mt-8">
+      <PriceTable lang={lang} />
+    </div>
+  )}
+  {has('contacts') && (
+    <section class="mt-10" aria-label={t.contactsTitle}>
+      <ContactBlock lang={lang} place="contacts" area={slug === 'kontakty'} heading="h2" />
+    </section>
+  )}
+  {showPhotos && (
+    <div class="mt-10 grid gap-4 md:grid-cols-3">
+      {photoSlots.map((slot) => (
+        <PhotoSlot slot={slot} lang={lang} />
+      ))}
+    </div>
+  )}
+
+  <div class="mt-12 grid gap-10">
+    {data.sections.map((section) => (
+      <section class="prose-col">
+        <h2 class="mb-3 md:text-3xl">{section.heading}</h2>
+        {section.list.length > 0 && (
+          <ul class="ticks mb-3 grid gap-2">
+            {section.list.map((item) => (
+              <li>
+                <RichText text={item} lang={lang} />
+              </li>
+            ))}
+          </ul>
+        )}
+        {section.body.map((paragraph) => (
+          <p class="mb-3">
+            <RichText text={paragraph} lang={lang} />
+          </p>
+        ))}
+      </section>
+    ))}
+    {data.faq.length > 0 && <Faq lang={lang} title={t.faqTitle} items={data.faq} />}
+    {has('form') && (
+      <div class="max-w-2xl rounded-md bg-mist p-5 md:p-8">
+        <LeadForm lang={lang} path={`/${slug}/`} />
+      </div>
+    )}
+  </div>
+</div>

@@ -1,0 +1,93 @@
+---
+import { localizedPath, type Lang } from '@/i18n/ui.ts';
+import { listBrands, listFaults } from '@/lib/content.ts';
+import { pageContext } from '@/lib/page.ts';
+import RichText from './RichText.astro';
+
+interface Props {
+  lang: Lang;
+  minimal: boolean;
+}
+
+const { lang, minimal } = Astro.props;
+const { t, facts } = pageContext(lang);
+const to = (path: string) => localizedPath(path, lang);
+const columns = minimal
+  ? []
+  : [
+      {
+        title: t.nav.faults,
+        links: (await listFaults(lang)).map((item) => ({ path: item.path, label: item.data.card })),
+      },
+      {
+        title: t.nav.brands,
+        links: (await listBrands(lang)).map((item) => ({ path: item.path, label: item.data.name })),
+      },
+    ];
+const documents = [
+  { path: '/ceny/', label: t.nav.prices },
+  { path: '/garantiya/', label: t.nav.warranty },
+  { path: '/kontakty/', label: t.nav.contacts },
+  { path: '/politika/', label: t.nav.privacy },
+  { path: '/usloviya/', label: t.nav.terms },
+];
+const linkClass =
+  'inline-flex min-h-11 items-center text-paper underline decoration-paper/40 underline-offset-4 hover:decoration-paper';
+---
+
+<footer class="on-dark bg-ink py-12 text-base text-paper">
+  <div class="wrap grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-labelledby="footer-contacts">
+      <h2 id="footer-contacts" class="mb-2 text-lg md:text-lg">
+        {t.contactsTitle}
+      </h2>
+      <a class={linkClass} href={facts.phoneHref} data-track="call_click" data-place="footer">
+        <RichText text={facts.phone} lang={lang} />
+      </a>
+      <p class="mt-1">
+        <RichText text={facts.address} lang={lang} />
+      </p>
+      <p class="mt-1">
+        {t.openHours}: <RichText text={facts.hours} lang={lang} />
+      </p>
+      <p class="mt-4">
+        <RichText text={facts.legalName} lang={lang} />, {t.registration}
+        <RichText text={facts.registrationNumber} lang={lang} />
+      </p>
+    </section>
+    {columns.map((column) => (
+      <nav aria-label={column.title}>
+        <h2 class="mb-2 text-lg md:text-lg">{column.title}</h2>
+        <ul>
+          {column.links.map((link) => (
+            <li>
+              <a class={linkClass} href={to(link.path)}>
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
+    <nav aria-label={t.documents}>
+      <h2 class="mb-2 text-lg md:text-lg">{t.documents}</h2>
+      <ul>
+        {documents.map((link) => (
+          <li>
+            <a class={linkClass} href={to(link.path)}>
+              {link.label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <button type="button" class={linkClass} data-consent-open hidden>
+            {t.consent.settings}
+          </button>
+        </li>
+      </ul>
+    </nav>
+  </div>
+  <p class="wrap mt-10">
+    <span class="prose-col block text-paper/85">{t.independent}</span>
+  </p>
+</footer>

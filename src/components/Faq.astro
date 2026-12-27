@@ -1,0 +1,34 @@
+---
+import type { Lang } from '@/i18n/ui.ts';
+import RichText from './RichText.astro';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  items: { q: string; a: string }[];
+}
+
+const { lang, title, items } = Astro.props;
+---
+
+<section aria-labelledby="faq">
+  <h2 id="faq" class="mb-4">
+    {title}
+  </h2>
+  <div class="prose-col border-t border-line">
+    {items.map((item) => (
+      <details class="group border-b border-line">
+        <summary class="flex min-h-14 list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+          {item.q}
+          <span class="shrink-0 text-2xl leading-none text-deep" aria-hidden="true">
+            <span class="group-open:hidden">+</span>
+            <span class="hidden group-open:inline">−</span>
+          </span>
+        </summary>
+        <p class="pb-5">
+          <RichText text={item.a} lang={lang} />
+        </p>
+      </details>
+    ))}
+  </div>
+</section>

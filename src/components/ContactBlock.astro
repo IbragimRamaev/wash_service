@@ -1,0 +1,83 @@
+---
+import { business } from '@/config/business.ts';
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+import ContactButtons from './ContactButtons.astro';
+import RichText from './RichText.astro';
+
+interface Props {
+  lang: Lang;
+  place: string;
+  area?: boolean;
+  /** Уровень подзаголовков: h2, если над блоком стоит сразу H1. */
+  heading?: 'h2' | 'h3';
+}
+
+const { lang, place, area = false, heading: Heading = 'h3' } = Astro.props;
+const { t, facts } = pageContext(lang);
+const lists = [
+  { title: t.districts, items: business.serviceDistricts },
+  { title: t.neighbourhoods, items: business.serviceAreas },
+];
+---
+
+<div class="grid gap-8 lg:grid-cols-2">
+  <div>
+    <dl class="mb-6 grid gap-4">
+      <div>
+        <dt class="text-base text-soft">{t.phone}</dt>
+        <dd class="text-2xl font-bold">
+          <a
+            class="link inline-flex min-h-11 items-center"
+            href={facts.phoneHref}
+            data-track="call_click"
+            data-place={place}
+          >
+            <RichText text={facts.phone} lang={lang} />
+          </a>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-base text-soft">{t.openHours}</dt>
+        <dd>
+          <RichText text={facts.hours} lang={lang} />
+        </dd>
+      </div>
+      <div>
+        <dt class="text-base text-soft">{t.address}</dt>
+        <dd>
+          {facts.city}, <RichText text={facts.address} lang={lang} />
+        </dd>
+      </div>
+      <div>
+        <dt class="text-base text-soft">{t.email}</dt>
+        <dd>
+          <a class="link inline-flex min-h-11 items-center" href={`mailto:${facts.email}`}>
+            <RichText text={facts.email} lang={lang} />
+          </a>
+        </dd>
+      </div>
+    </dl>
+    <ContactButtons lang={lang} place={place} telegram />
+  </div>
+  {area && (
+    <div>
+      {lists.map((list) => (
+        <div class="mb-6">
+          <Heading class="mb-2 text-lg md:text-xl">{list.title}</Heading>
+          <p>{list.items.map((item) => item[lang]).join(', ')}</p>
+        </div>
+      ))}
+      <div data-map data-map-title={t.map.title}>
+        <a
+          class="btn btn-line"
+          href="https://www.openstreetmap.org/#map=12/42.8746/74.6122"
+          rel="noopener"
+        >
+          {t.map.show}
+        </a>
+        <p class="mt-2 text-base text-soft">{t.map.note}</p>
+      </div>
+    </div>
+  )}
+</div>

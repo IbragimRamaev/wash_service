@@ -1,0 +1,47 @@
+---
+const icons = {
+  phone:
+    '<path d="M6 3h3l2 5-2.5 1.8a12 12 0 0 0 5.7 5.7L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3Z"/>',
+  whatsapp:
+    '<path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3Z"/><path d="M8.5 8.5c.2 3.5 3.5 6.8 7 7l1-2-2.2-1-1 1a6 6 0 0 1-2.8-2.8l1-1-1-2.2-2 1Z"/>',
+  telegram: '<path d="M21 4 3 11l5.5 2L18 7l-7.5 7.5V20l3-3.5 4 3L21 4Z"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  'ne-slivaet-vodu':
+    '<rect x="4" y="2.5" width="16" height="19" rx="2"/><circle cx="12" cy="13.5" r="5.5"/><path d="M6.8 12.5c1.7-1.3 3.4 1.3 5.2 0s3.5 1.3 5.2 0M8.5 16h7"/><path d="M7 5.5h3"/>',
+  'ne-greet-vodu':
+    '<path d="M10 14V5a2 2 0 1 1 4 0v9a4.5 4.5 0 1 1-4 0Z"/><path d="M12 18v-3M17.5 5h3M17.5 9h3"/>',
+  'ne-otzhimaet':
+    '<path d="M20 12a8 8 0 1 1-2.5-5.8"/><path d="M18 2v4.5h-4.5"/><path d="M12 8.5c2 2.5 3 3.7 3 5.2a3 3 0 0 1-6 0c0-1.5 1-2.7 3-5.2Z"/>',
+  'ne-krutit-baraban':
+    '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 3v4.5M12 16.5V21M3 12h4.5M16.5 12H21"/>',
+  techet:
+    '<path d="M12 2.5c3.5 4.5 5.5 7 5.5 9.8a5.5 5.5 0 0 1-11 0c0-2.8 2-5.3 5.5-9.8Z"/><path d="M3 21h18M6 18.5h.01M18 18.5h.01"/>',
+  shumit:
+    '<rect x="7" y="4" width="10" height="16" rx="1.5"/><circle cx="12" cy="13" r="3"/><path d="M4 8v8M1.5 10v4M20 8v8M22.5 10v4M9.5 6.8h2"/>',
+  'ne-otkryvaetsya-dverca':
+    '<rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v3"/>',
+  'ne-vklyuchaetsya': '<path d="M12 2.5v9"/><path d="M7 5.8a8.5 8.5 0 1 0 10 0"/>',
+} as const;
+
+interface Props {
+  name: string;
+  class?: string;
+}
+
+const { name, class: className = 'size-6 shrink-0' } = Astro.props;
+const known = (key: string): key is keyof typeof icons => key in icons;
+if (!known(name)) throw new Error(`Нет значка ${name}`);
+const markup = icons[name];
+---
+
+<svg
+  class={className}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  set:html={markup}
+/>

@@ -1,0 +1,113 @@
+---
+import { localizedPath, type Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+import Icon from './Icon.astro';
+import RichText from './RichText.astro';
+
+interface Props {
+  lang: Lang;
+  path: string;
+  /** На рекламных страницах меню нет: только логотип, язык и телефон. */
+  minimal: boolean;
+}
+
+const { lang, path, minimal } = Astro.props;
+const { t, facts } = pageContext(lang);
+const other: Lang = lang === 'ru' ? 'ky' : 'ru';
+const to = (target: string) => localizedPath(target, lang);
+const links = [
+  { href: to('/') + '#polomki', label: t.nav.faults },
+  { href: to('/ceny/'), label: t.nav.prices },
+  { href: to('/') + '#brendy', label: t.nav.brands },
+  { href: to('/garantiya/'), label: t.nav.warranty },
+  { href: to('/o-servise/'), label: t.nav.about },
+  { href: to('/kontakty/'), label: t.nav.contacts },
+];
+const current = to(path);
+---
+
+<header class="border-b border-line bg-paper">
+  <div class="wrap flex min-h-16 items-center gap-1 sm:gap-3">
+    <a
+      class="mr-auto flex min-h-12 min-w-0 items-center gap-2 leading-tight font-bold text-ink no-underline"
+      href={to('/')}
+    >
+      <svg class="size-8 shrink-0 text-deep" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="4"></circle>
+        <path d="M8 17c3-2.5 5 2.5 8 0s5 2.5 8 0a8 8 0 0 1-16 0Z" fill="currentColor"></path>
+      </svg>
+      <span class="min-w-0 truncate">
+        <RichText text={facts.name} lang={lang} />
+      </span>
+      <span class="sr-only">, {t.logoLabel}</span>
+    </a>
+
+    {!minimal && (
+      <nav class="hidden lg:block" aria-label={t.mainNav}>
+        <ul class="flex">
+          {links.map((link) => (
+            <li>
+              <a
+                class="flex min-h-12 items-center px-2.5 text-base text-ink no-underline hover:text-deep hover:underline aria-[current]:font-semibold"
+                href={link.href}
+                aria-current={link.href === current ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    <a
+      class="link flex min-h-12 min-w-11 shrink-0 items-center justify-center px-1 text-base"
+      href={localizedPath(path, other)}
+      hreflang={other}
+      lang={other}
+      data-lang-switch
+    >
+      <span class="sm:hidden" aria-hidden="true">
+        {other === 'ky' ? 'KG' : 'RU'}
+      </span>
+      <span class="sr-only sm:not-sr-only">{t.otherLanguage}</span>
+    </a>
+
+    <a
+      class="flex min-h-12 min-w-11 shrink-0 items-center justify-center gap-2 font-semibold text-call no-underline hover:underline"
+      href={facts.phoneHref}
+      data-track="call_click"
+      data-place="header"
+    >
+      <Icon name="phone" />
+      <span class="sr-only md:hidden">{t.call}</span>
+      <span class="hidden whitespace-nowrap md:inline">
+        <RichText text={facts.phone} lang={lang} />
+      </span>
+    </a>
+
+    {!minimal && (
+      <details class="group lg:hidden" data-menu>
+        <summary class="flex min-h-12 min-w-11 list-none items-center justify-center [&::-webkit-details-marker]:hidden">
+          <Icon name="menu" />
+          <span class="sr-only">{t.menu}</span>
+        </summary>
+        <nav class="absolute inset-x-0 z-20 border-y border-line bg-paper" aria-label={t.menu}>
+          <ul class="wrap py-2">
+            {links.map((link) => (
+              <li class="border-b border-line last:border-0">
+                <a
+                  class="flex min-h-12 items-center text-ink no-underline aria-[current]:font-semibold"
+                  href={link.href}
+                  aria-current={link.href === current ? 'page' : undefined}
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    )}
+  </div>
+</header>

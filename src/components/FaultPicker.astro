@@ -1,0 +1,30 @@
+---
+import { localizedPath, type Lang } from '@/i18n/ui.ts';
+import { listFaults } from '@/lib/content.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  only?: readonly string[];
+}
+
+const { lang, only } = Astro.props;
+const faults = (await listFaults(lang)).filter((item) => !only || only.includes(item.slug));
+---
+
+<ul class="grid gap-3 xs:grid-cols-2 lg:grid-cols-4">
+  {faults.map((fault) => (
+    <li>
+      <a
+        class="flex h-full min-h-20 items-center gap-4 rounded-md border border-line bg-paper p-4 text-ink no-underline transition-colors hover:border-deep hover:bg-mist lg:flex-col lg:items-start"
+        href={localizedPath(fault.path, lang)}
+      >
+        <Icon name={fault.slug} class="size-9 shrink-0 text-deep" />
+        <span>
+          <span class="block leading-snug font-semibold">{fault.data.card}</span>
+          <span class="block text-base leading-snug text-soft">{fault.data.cardHint}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

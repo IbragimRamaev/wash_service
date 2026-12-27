@@ -1,0 +1,26 @@
+---
+import { localizedPath, type Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+
+interface Props {
+  lang: Lang;
+  current: string;
+}
+
+const { lang, current } = Astro.props;
+const { t } = pageContext(lang);
+---
+
+<nav class="mb-4 text-base" aria-label={t.breadcrumbs}>
+  <ol class="flex flex-wrap items-center gap-x-2">
+    <li>
+      <a class="link inline-flex min-h-11 items-center" href={localizedPath('/', lang)}>
+        {t.home}
+      </a>
+    </li>
+    <li class="text-soft" aria-current="page">
+      <span aria-hidden="true">/ </span>
+      {current}
+    </li>
+  </ol>
+</nav>

@@ -1,0 +1,32 @@
+---
+import { business } from '@/config/business.ts';
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { t } = pageContext(lang);
+const { reviews } = business;
+---
+
+{reviews.length > 0 && (
+  <section class="wrap py-12 md:py-16" aria-labelledby="reviews">
+    <h2 id="reviews" class="mb-6">
+      {t.reviews.title}
+    </h2>
+    <ul class="grid gap-6 md:grid-cols-2">
+      {reviews.map((review) => (
+        <li class="rounded-md border border-line p-5">
+          <blockquote lang={review.lang}>{review.text}</blockquote>
+          <p class="mt-3 text-base text-soft">
+            {review.author},{' '}
+            <time datetime={review.date}>{review.date.split('-').reverse().join('.')}</time>.{' '}
+            {t.reviews.source}:{' '}
+            <a class="link" href={review.sourceUrl} rel="noopener nofollow">
+              {review.sourceName}
+            </a>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}

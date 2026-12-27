@@ -1,8 +1,7 @@
 import { localizedPath, type Lang } from '../i18n/ui.ts';
 
 export type TextPart =
-  | { type: 'text' | 'strong' | 'todo'; text: string }
-  | { type: 'link'; text: string; href: string };
+  { type: 'text' | 'strong' | 'todo'; text: string } | { type: 'link'; text: string; href: string };
 
 const PATTERN = /\[([^\]]+)\]\((\/[^)]*)\)|\*\*([^*]+)\*\*|(TODO_[A-Z0-9_]+)/g;
 

@@ -13,7 +13,9 @@ export function createTurnstileVerifier(
         signal: AbortSignal.timeout(4000),
       });
       const body: unknown = await response.json();
-      return typeof body === 'object' && body !== null && 'success' in body && body.success === true;
+      return (
+        typeof body === 'object' && body !== null && 'success' in body && body.success === true
+      );
     } catch {
       // Сбой Cloudflare не должен стоить бизнесу заявки: остаются ловушка, Origin и лимит частоты.
       return true;

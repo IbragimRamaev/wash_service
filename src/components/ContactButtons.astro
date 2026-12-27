@@ -1,0 +1,37 @@
+---
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Lang;
+  /** Место на странице для события аналитики. */
+  place: string;
+  telegram?: boolean;
+}
+
+const { lang, place, telegram = false } = Astro.props;
+const { t, facts } = pageContext(lang);
+---
+
+<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+  <a class="btn btn-call" href={facts.phoneHref} data-track="call_click" data-place={place}>
+    <Icon name="phone" />
+    {t.call}
+  </a>
+  <a class="btn btn-line" href={facts.whatsappHref} data-track="whatsapp_click" data-place={place}>
+    <Icon name="whatsapp" />
+    {t.whatsapp}
+  </a>
+  {telegram && (
+    <a
+      class="btn btn-line"
+      href={facts.telegramHref}
+      data-track="telegram_click"
+      data-place={place}
+    >
+      <Icon name="telegram" />
+      {t.telegram}
+    </a>
+  )}
+</div>

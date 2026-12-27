@@ -1,0 +1,13 @@
+.git
+.github
+.astro
+.env
+.env.*
+.lighthouseci
+dist
+dist-preview
+docs
+node_modules
+playwright-report
+test-results
+tests

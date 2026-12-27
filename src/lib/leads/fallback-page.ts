@@ -2,7 +2,8 @@ import { business } from '../../config/business.ts';
 import { localizedPath, ui, type Lang } from '../../i18n/ui.ts';
 import { createFacts } from '../facts.ts';
 import { escapeHtml as e } from './message.ts';
-import { attributionKeys, issueIds, type LeadField, type LeadResponse } from './schema.ts';
+import { attributionKeys } from './attribution-keys.ts';
+import { issueIds, type LeadField, type LeadResponse } from './schema.ts';
 
 interface FallbackInput {
   lang: Lang;
@@ -17,9 +18,7 @@ export function renderFallbackPage({ lang, fields, result }: FallbackInput): str
   const value = (name: string) => e(fields[name] ?? '');
   const errorOf = (name: LeadField) => {
     const code = result.fields?.[name];
-    return code
-      ? `<p class="error" id="${name}-error">${e(t.fieldErrors[code])}</p>`
-      : '';
+    return code ? `<p class="error" id="${name}-error">${e(t.fieldErrors[code])}</p>` : '';
   };
   const invalid = (name: LeadField) =>
     result.fields?.[name] ? ` aria-invalid="true" aria-describedby="${name}-error"` : '';

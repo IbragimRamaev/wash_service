@@ -1,0 +1,155 @@
+---
+import BrandPicker from '@/components/BrandPicker.astro';
+import ContactBlock from '@/components/ContactBlock.astro';
+import ContactButtons from '@/components/ContactButtons.astro';
+import Faq from '@/components/Faq.astro';
+import FaultPicker from '@/components/FaultPicker.astro';
+import LeadForm from '@/components/LeadForm.astro';
+import MachineMap from '@/components/MachineMap.astro';
+import PriceTable from '@/components/PriceTable.astro';
+import Reviews from '@/components/Reviews.astro';
+import RichText from '@/components/RichText.astro';
+import { business } from '@/config/business.ts';
+import { langs, localizedPath, type Lang } from '@/i18n/ui.ts';
+import Base from '@/layouts/Base.astro';
+import { getHome, langParam } from '@/lib/content.ts';
+import { pageContext, type PageMeta } from '@/lib/page.ts';
+import { localBusinessNode, websiteNode } from '@/lib/seo/jsonld.ts';
+import { canonicalUrl } from '@/lib/seo/urls.ts';
+
+export const getStaticPaths = () =>
+  langs.map((lang) => ({ params: { lang: langParam(lang) }, props: { lang } }));
+
+const { lang } = Astro.props as { lang: Lang };
+const { t, facts, origin } = pageContext(lang);
+const home = await getHome(lang);
+const meta: PageMeta = {
+  lang,
+  path: '/',
+  type: 'home',
+  title: home.title,
+  description: home.description,
+  h1: home.h1,
+  indexable: true,
+};
+const jsonLd = [
+  localBusinessNode(business, lang, origin),
+  websiteNode(business, lang, canonicalUrl('/', lang, origin), origin),
+];
+---
+
+<Base meta={meta} jsonLd={jsonLd}>
+  <section class="bg-mist">
+    <div class="wrap grid items-center gap-10 py-8 md:py-14 lg:grid-cols-[1.15fr_1fr]">
+      <div>
+        <h1>{home.h1}</h1>
+        <p class="prose-col mt-4 mb-6 md:text-xl">{home.lead}</p>
+        <ContactButtons lang={lang} place="hero" />
+        <dl class="mt-7 grid gap-4 border-t border-line pt-5 sm:grid-cols-2">
+          <div>
+            <dt class="text-base text-soft">{t.priceFrom}</dt>
+            <dd class="text-xl font-bold">
+              <RichText text={facts.minPrice} lang={lang} />
+            </dd>
+            <dd class="text-base">{t.priceNote}</dd>
+          </div>
+          <div>
+            <dt class="text-base text-soft">{t.openHours}</dt>
+            <dd class="text-xl font-bold">
+              <RichText text={facts.hours} lang={lang} />
+            </dd>
+          </div>
+        </dl>
+      </div>
+      <MachineMap lang={lang} labels={home.machine} />
+    </div>
+  </section>
+
+  <section id="polomki" class="wrap py-12 md:py-16" aria-labelledby="faults-title">
+    <h2 id="faults-title">{home.faults.title}</h2>
+    <p class="prose-col mt-2 mb-6">{home.faults.text}</p>
+    <FaultPicker lang={lang} />
+  </section>
+
+  <section class="wrap pb-12 md:pb-16" aria-labelledby="prices-title">
+    <h2 id="prices-title">{home.prices.title}</h2>
+    <p class="prose-col mt-2 mb-6">{home.prices.text}</p>
+    <PriceTable lang={lang} />
+  </section>
+
+  <section class="on-dark bg-deep-dark py-12 text-paper md:py-16" aria-labelledby="steps-title">
+    <div class="wrap">
+      <h2 id="steps-title" class="mb-8">
+        {home.steps.title}
+      </h2>
+      <ol class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+        {home.steps.items.map((step, index) => (
+          <li>
+            <span
+              class="mb-3 grid size-12 place-items-center rounded-full border-4 border-paper text-xl font-bold"
+              aria-hidden="true"
+            >
+              {index + 1}
+            </span>
+            <h3>{step.title}</h3>
+            <p class="mt-1">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <div class="wrap grid gap-12 py-12 md:py-16 lg:grid-cols-2">
+    <section aria-labelledby="warranty-title">
+      <h2 id="warranty-title" class="mb-5">
+        {home.warranty.title}
+      </h2>
+      <ul class="ticks grid gap-3">
+        {home.warranty.items.map((item) => (
+          <li>
+            <RichText text={item} lang={lang} />
+          </li>
+        ))}
+      </ul>
+      <p class="mt-4">
+        <a class="link inline-flex min-h-11 items-center" href={localizedPath('/garantiya/', lang)}>
+          {home.warranty.more}
+        </a>
+      </p>
+    </section>
+    <section id="brendy" aria-labelledby="brands-title">
+      <h2 id="brands-title">{home.brands.title}</h2>
+      <p class="mt-2 mb-5">{home.brands.text}</p>
+      <div class="brands">
+        <BrandPicker lang={lang} />
+      </div>
+      <p class="mt-4 text-base text-soft">{t.independent}</p>
+    </section>
+  </div>
+
+  <Reviews lang={lang} />
+
+  <div class="bg-mist">
+    <div class="wrap grid items-start gap-12 py-12 md:py-16 lg:grid-cols-2">
+      <Faq lang={lang} title={t.faqTitle} items={home.faq} />
+      <div class="rounded-md border border-line bg-paper p-5 md:p-8">
+        <LeadForm lang={lang} path="/" />
+      </div>
+    </div>
+  </div>
+
+  <section class="wrap py-12 md:py-16" aria-labelledby="area-title">
+    <h2 id="area-title">{home.area.title}</h2>
+    <p class="prose-col mt-2 mb-8">{home.area.text}</p>
+    <ContactBlock lang={lang} place="contacts" area />
+  </section>
+</Base>
+
+<style>
+  /* В половине ширины шесть марок стоят в три столбца, а не в шесть. */
+  @media (min-width: 64rem) {
+    .brands :global(ul) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

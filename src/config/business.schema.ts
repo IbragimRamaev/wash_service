@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 const TODO = /^TODO_[A-Z0-9_]+$/;
-export const isTodo = (value: unknown): value is string =>
+export const isTodo = (value: unknown): value is `TODO_${string}` =>
   typeof value === 'string' && TODO.test(value);
 
 const orTodo = <T extends z.ZodType>(schema: T) => z.union([z.string().regex(TODO), schema]);
@@ -73,6 +73,7 @@ export const businessSchema = z.strictObject({
 });
 
 export type Business = z.infer<typeof businessSchema>;
+export type Weekday = (typeof weekdays)[number];
 export type RepairId = (typeof repairIds)[number];
 export type PhotoSlot = (typeof photoSlots)[number];
 

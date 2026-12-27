@@ -1,0 +1,44 @@
+---
+import { localizedPath, type Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const { t } = pageContext(lang);
+---
+
+<section
+  class="consent fixed inset-x-0 z-20 border-t border-line bg-mist py-2.5 text-base leading-snug"
+  aria-labelledby="consent-title"
+  data-consent
+  hidden
+>
+  <div class="wrap flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+    <p>
+      <strong id="consent-title">{t.consent.title}.</strong>
+      {t.consent.text}
+      <a class="link" href={localizedPath('/politika/', lang)}>
+        {t.consent.more}
+      </a>
+    </p>
+    <div class="grid shrink-0 grid-cols-2 gap-2">
+      <button type="button" class="btn btn-line px-3" data-consent-choice="granted">
+        {t.consent.accept}
+      </button>
+      <button type="button" class="btn btn-line px-3" data-consent-choice="denied">
+        {t.consent.reject}
+      </button>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Над панелью «Позвонить / WhatsApp», чтобы они не перекрывали друг друга. */
+  .consent {
+    bottom: calc(4.0625rem + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 48rem) {
+    .consent {
+      bottom: 0;
+    }
+  }
+</style>

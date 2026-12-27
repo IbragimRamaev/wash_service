@@ -23,7 +23,7 @@
     "check:launch": "node scripts/check-launch.ts",
     "check:ads": "node scripts/check-ads.ts",
     "og": "node scripts/og-images.ts",
-    "build:test": "node scripts/build-production.mjs",
+    "build:test": "node scripts/build-test.mjs",
     "verify": "npm run format:check && npm run lint && npm run typecheck && npm run check:ads && npm run test:unit && npm run build:test && npm run test:build && npm run test:e2e && npm run lighthouse"
   },
   "dependencies": {

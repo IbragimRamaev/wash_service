@@ -1,0 +1,26 @@
+---
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+import { parseRichText } from '@/lib/rich-text.ts';
+
+interface Props {
+  text: string;
+  lang: Lang;
+}
+
+const { text, lang } = Astro.props;
+const parts = parseRichText(pageContext(lang).fill(text), lang);
+const todoClass = import.meta.env.DEV ? 'todo' : undefined;
+---
+
+{parts.map((part) => {
+  if (part.type === 'link')
+    return (
+      <a class="link" href={part.href}>
+        {part.text}
+      </a>
+    );
+  if (part.type === 'strong') return <strong>{part.text}</strong>;
+  if (part.type === 'todo' && todoClass) return <span class={todoClass}>{part.text}</span>;
+  return part.text;
+})}

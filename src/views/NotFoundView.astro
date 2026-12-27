@@ -1,0 +1,56 @@
+---
+import BrandPicker from '@/components/BrandPicker.astro';
+import ContactButtons from '@/components/ContactButtons.astro';
+import FaultPicker from '@/components/FaultPicker.astro';
+import { localizedPath, type Lang } from '@/i18n/ui.ts';
+import { pageContext, type PageMeta } from '@/lib/page.ts';
+import Base from '@/layouts/Base.astro';
+
+const { lang } = Astro.props as { lang: Lang };
+const { t } = pageContext(lang);
+const text = {
+  ru: {
+    title: 'Страница не найдена',
+    lead: 'Возможно, адрес набран с ошибкой или страницу перенесли. Выберите поломку или марку, а если нужна помощь прямо сейчас, позвоните.',
+    description:
+      'Такой страницы нет. Перейдите к поломкам, маркам или ценам на ремонт стиральных машин.',
+  },
+  ky: {
+    title: 'Барак табылган жок',
+    lead: 'Дарек туура эмес терилген же барак көчүрүлгөн болушу мүмкүн. Бузулууну же марканы тандаңыз, ал эми жардам азыр керек болсо, чалыңыз.',
+    description: 'Мындай барак жок. Бузулууларга, маркаларга же оңдоо бааларына өтүңүз.',
+  },
+}[lang];
+const meta: PageMeta = {
+  lang,
+  path: '/404/',
+  type: 'not_found',
+  title: text.title,
+  description: text.description,
+  h1: text.title,
+  indexable: false,
+};
+---
+
+<Base meta={meta}>
+  <div class="wrap py-10 md:py-16">
+    <h1>{text.title}</h1>
+    <p class="prose-col mt-5 mb-6">{text.lead}</p>
+    <ContactButtons lang={lang} place="not_found" />
+    <h2 class="mt-12 mb-5">{t.nav.faults}</h2>
+    <FaultPicker lang={lang} />
+    <h2 class="mt-12 mb-5">{t.nav.brands}</h2>
+    <BrandPicker lang={lang} />
+    <p class="mt-10 flex flex-wrap gap-x-6">
+      <a class="link inline-flex min-h-11 items-center" href={localizedPath('/', lang)}>
+        {t.home}
+      </a>
+      <a class="link inline-flex min-h-11 items-center" href={localizedPath('/ceny/', lang)}>
+        {t.nav.prices}
+      </a>
+      <a class="link inline-flex min-h-11 items-center" href={localizedPath('/kontakty/', lang)}>
+        {t.nav.contacts}
+      </a>
+    </p>
+  </div>
+</Base>
