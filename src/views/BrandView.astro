@@ -1,11 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import BrandPicker from '@/components/BrandPicker.astro';
-import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import ContactButtons from '@/components/ContactButtons.astro';
 import Faq from '@/components/Faq.astro';
 import FaultPicker from '@/components/FaultPicker.astro';
 import LeadForm from '@/components/LeadForm.astro';
+import PageHero from '@/components/PageHero.astro';
 import type { Lang } from '@/i18n/ui.ts';
 import { pageContext } from '@/lib/page.ts';
 
@@ -19,13 +19,13 @@ const { lang, slug, data } = Astro.props;
 const { t } = pageContext(lang);
 ---
 
-<div class="wrap py-6 md:py-10">
-  <Breadcrumbs lang={lang} current={data.name} />
-  <h1>{data.h1}</h1>
+<PageHero lang={lang} title={data.h1} crumb={data.name} machine>
   <p class="prose-col mt-5 mb-6 md:text-xl">{data.lead}</p>
   <ContactButtons lang={lang} place="hero" />
-  <p class="prose-col mt-6 text-base text-soft">{t.independent}</p>
+  <p class="prose-col mt-6 text-base">{t.independent}</p>
+</PageHero>
 
+<div class="wrap pb-14 md:pb-20">
   <section class="mt-12" aria-labelledby="typical">
     <h2 id="typical" class="mb-5">
       {t.brand.typical}
@@ -104,7 +104,7 @@ const { t } = pageContext(lang);
 
   <div class="mt-12 grid items-start gap-10 lg:grid-cols-2">
     <Faq lang={lang} title={t.brand.faq} items={data.faq} />
-    <div class="rounded-md bg-mist p-5">
+    <div class="rounded-3xl bg-mist p-6 md:p-8">
       <LeadForm lang={lang} path={`/${slug}/`} />
     </div>
   </div>

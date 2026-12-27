@@ -34,11 +34,11 @@ const ids = repairs ?? Object.keys(texts).filter(isRepairId);
   </thead>
   <tbody>
     {ids.map((id) => (
-      <tr class="block border-b border-line py-3 md:table-row md:py-0">
+      <tr class="price-row block border-b border-line py-3 md:table-row md:py-0">
         <th scope="row" class="block font-semibold md:table-cell md:w-[38%] md:py-3 md:pr-4">
           {texts[id].name}
         </th>
-        <td class="block font-semibold text-deep tabular-nums md:table-cell md:py-3 md:pr-4 md:whitespace-nowrap">
+        <td class="block text-xl font-bold text-deep tabular-nums md:table-cell md:py-3 md:pr-4 md:whitespace-nowrap">
           <RichText text={facts.repairFrom(id)} lang={lang} />
         </td>
         <td class="block text-base text-soft md:table-cell md:py-3">
@@ -50,16 +50,16 @@ const ids = repairs ?? Object.keys(texts).filter(isRepairId);
   </tbody>
 </table>
 
-<dl class="mt-6 grid grid-cols-1 gap-x-10 gap-y-4 rounded-md bg-mist p-5 sm:grid-cols-2">
+<dl class="mt-6 grid grid-cols-1 gap-x-10 gap-y-4 rounded-3xl bg-mist p-6 sm:grid-cols-2 md:p-8">
   <div>
     <dt class="text-soft">{t.price.visit}</dt>
-    <dd class="text-xl font-bold tabular-nums">
+    <dd class="font-display text-2xl font-extrabold tabular-nums">
       <RichText text={facts.visitPrice} lang={lang} />
     </dd>
   </div>
   <div>
     <dt class="text-soft">{t.price.diagnostics}</dt>
-    <dd class="text-xl font-bold tabular-nums">
+    <dd class="font-display text-2xl font-extrabold tabular-nums">
       <RichText text={facts.diagnosticsPrice} lang={lang} />
     </dd>
     <dd class="text-base">
@@ -67,3 +67,19 @@ const ids = repairs ?? Object.keys(texts).filter(isRepairId);
     </dd>
   </div>
 </dl>
+
+<style>
+  @media (hover: hover) and (min-width: 48rem) {
+    .price-row > * {
+      transition:
+        background-color 0.25s,
+        padding-left 0.35s var(--ease-out-soft);
+    }
+    .price-row:hover > * {
+      background: var(--color-mist);
+    }
+    .price-row:hover > :first-child {
+      padding-left: 1rem;
+    }
+  }
+</style>

@@ -13,9 +13,9 @@ const { reviews } = business;
     <h2 id="reviews" class="mb-6">
       {t.reviews.title}
     </h2>
-    <ul class="grid gap-6 md:grid-cols-2">
+    <ul data-rise class="grid gap-6 md:grid-cols-2">
       {reviews.map((review) => (
-        <li class="rounded-md border border-line p-5">
+        <li class="rounded-3xl bg-mist p-6 md:p-8">
           <blockquote lang={review.lang}>{review.text}</blockquote>
           <p class="mt-3 text-base text-soft">
             {review.author},{' '}

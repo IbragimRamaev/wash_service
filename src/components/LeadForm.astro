@@ -50,7 +50,7 @@ const messages = JSON.stringify({ ...t.formErrors, ...t.fieldErrors, sending: t.
         required
         aria-describedby="lead-phone-hint lead-phone-error"
       />
-      <p id="lead-phone-error" class="font-semibold text-call" data-error-for="phone"></p>
+      <p id="lead-phone-error" class="font-semibold text-alert" data-error-for="phone"></p>
     </div>
 
     <div class="grid gap-5 @md:grid-cols-2">
@@ -67,7 +67,7 @@ const messages = JSON.stringify({ ...t.formErrors, ...t.fieldErrors, sending: t.
           maxlength="80"
           aria-describedby="lead-name-error"
         />
-        <p id="lead-name-error" class="font-semibold text-call" data-error-for="name"></p>
+        <p id="lead-name-error" class="font-semibold text-alert" data-error-for="name"></p>
       </div>
       <div>
         <label class="mb-1 block" for="lead-issue">
@@ -81,7 +81,7 @@ const messages = JSON.stringify({ ...t.formErrors, ...t.fieldErrors, sending: t.
             </option>
           ))}
         </select>
-        <p id="lead-issue-error" class="font-semibold text-call" data-error-for="issue"></p>
+        <p id="lead-issue-error" class="font-semibold text-alert" data-error-for="issue"></p>
       </div>
     </div>
 
@@ -97,7 +97,7 @@ const messages = JSON.stringify({ ...t.formErrors, ...t.fieldErrors, sending: t.
         maxlength="1000"
         aria-describedby="lead-comment-error"
       ></textarea>
-      <p id="lead-comment-error" class="font-semibold text-call" data-error-for="comment"></p>
+      <p id="lead-comment-error" class="font-semibold text-alert" data-error-for="comment"></p>
     </div>
 
     {turnstileKey && <div data-turnstile={turnstileKey} />}

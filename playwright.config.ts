@@ -49,7 +49,7 @@ export default defineConfig({
     ...Object.entries(browsers).flatMap(([name, device]) =>
       sizes.map((viewport) => ({
         name: `${name}-${viewport.width}`,
-        testMatch: /(site|form)\.spec\.ts/,
+        testMatch: /(site|form|motion)\.spec\.ts/,
         use: { ...device, viewport },
       })),
     ),

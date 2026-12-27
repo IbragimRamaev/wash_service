@@ -26,7 +26,7 @@ const links = [
 const current = to(path);
 ---
 
-<header class="border-b border-line bg-paper">
+<header class="site-header z-40 bg-paper lg:sticky lg:top-0">
   <div class="wrap flex min-h-16 items-center gap-1 sm:gap-3">
     <a
       class="mr-auto flex min-h-12 min-w-0 items-center gap-2 leading-tight font-bold text-ink no-underline"
@@ -48,7 +48,7 @@ const current = to(path);
           {links.map((link) => (
             <li>
               <a
-                class="flex min-h-12 items-center px-2.5 text-base text-ink no-underline hover:text-deep hover:underline aria-[current]:font-semibold"
+                class="flex min-h-12 items-center px-2.5 nav-link text-base text-ink no-underline hover:text-deep aria-[current]:font-semibold"
                 href={link.href}
                 aria-current={link.href === current ? 'page' : undefined}
               >
@@ -74,7 +74,7 @@ const current = to(path);
     </a>
 
     <a
-      class="flex min-h-12 min-w-11 shrink-0 items-center justify-center gap-2 font-semibold text-call no-underline hover:underline"
+      class="flex min-h-12 min-w-11 shrink-0 items-center justify-center gap-2 font-semibold text-deep no-underline hover:underline"
       href={facts.phoneHref}
       data-track="call_click"
       data-place="header"
@@ -92,7 +92,10 @@ const current = to(path);
           <Icon name="menu" />
           <span class="sr-only">{t.menu}</span>
         </summary>
-        <nav class="absolute inset-x-0 z-20 border-y border-line bg-paper" aria-label={t.menu}>
+        <nav
+          class="menu-panel absolute inset-x-0 z-40 rounded-b-3xl border-y border-line bg-paper"
+          aria-label={t.menu}
+        >
           <ul class="wrap py-2">
             {links.map((link) => (
               <li class="border-b border-line last:border-0">
@@ -111,3 +114,36 @@ const current = to(path);
     )}
   </div>
 </header>
+
+<style>
+  .nav-link {
+    position: relative;
+  }
+  /* Под пунктом меню пробегает волна. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.625rem 0.375rem;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--color-call);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s var(--ease-out-soft);
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current]::after {
+    transform: none;
+  }
+  .menu-panel {
+    box-shadow: 0 1.5rem 2rem -1rem rgb(10 26 60 / 0.35);
+  }
+  :global(.motion) details[open] .menu-panel {
+    animation: drop 0.3s var(--ease-out-soft);
+  }
+  @keyframes drop {
+    from {
+      transform: translateY(-0.75rem);
+    }
+  }
+</style>

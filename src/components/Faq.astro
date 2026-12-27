@@ -15,14 +15,18 @@ const { lang, title, items } = Astro.props;
   <h2 id="faq" class="mb-4">
     {title}
   </h2>
-  <div class="prose-col border-t border-line">
+  <div class="prose-col border-t-2 border-line">
     {items.map((item) => (
-      <details class="group border-b border-line">
+      <details class="group border-b-2 border-line" data-smooth>
         <summary class="flex min-h-14 list-none items-center justify-between gap-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
           {item.q}
-          <span class="shrink-0 text-2xl leading-none text-deep" aria-hidden="true">
-            <span class="group-open:hidden">+</span>
-            <span class="hidden group-open:inline">−</span>
+          <span
+            class="relative grid size-9 shrink-0 place-items-center rounded-full bg-mist text-deep transition-[rotate,background-color,color] duration-300 group-open:rotate-45 group-open:bg-deep group-open:text-paper"
+            aria-hidden="true"
+          >
+            <svg viewBox="0 0 16 16" class="size-4" stroke="currentColor" stroke-width="2.5">
+              <path d="M8 2v12M2 8h12"></path>
+            </svg>
           </span>
         </summary>
         <p class="pb-5">

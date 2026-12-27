@@ -1,0 +1,92 @@
+---
+import { localizedPath, type Lang } from '@/i18n/ui.ts';
+import { listFaults } from '@/lib/content.ts';
+
+interface Props {
+  lang: Lang;
+  labels: { title: string; hint: string; more: string };
+}
+
+const { lang, labels } = Astro.props;
+/** Поломки, которые машина на первом экране умеет показать нагляднее всего. */
+const shown = ['techet', 'shumit', 'ne-krutit-baraban', 'ne-slivaet-vodu', 'ne-vklyuchaetsya'];
+const faults = (await listFaults(lang)).filter((item) => shown.includes(item.slug));
+---
+
+<!-- Переключатели работают без скрипта: рисунок и ответ меняет CSS. -->
+<fieldset class="switch">
+  <legend class="mb-3 text-lg font-semibold">{labels.title}</legend>
+  <div class="flex flex-wrap gap-2">
+    {faults.map((fault) => (
+      <span class="option">
+        <input type="radio" name="machine" id={`m-${fault.slug}`} class="sr-only" />
+        <label
+          for={`m-${fault.slug}`}
+          class="flex min-h-11 cursor-pointer items-center rounded-full border-2 border-paper/60 px-4 text-base leading-tight font-semibold select-none"
+        >
+          {fault.data.card}
+        </label>
+        <span class="answer">
+          <a class="btn btn-line" href={localizedPath(fault.path, lang)}>
+            {labels.more}
+          </a>
+        </span>
+      </span>
+    ))}
+  </div>
+  <p class="hint">{labels.hint}</p>
+</fieldset>
+
+<style>
+  .switch {
+    position: relative;
+    padding-bottom: 4.5rem;
+  }
+  .option label {
+    transition:
+      background-color 0.25s,
+      color 0.25s,
+      transform 0.25s var(--ease-out-soft);
+  }
+  .option label:hover {
+    background: var(--color-deep-dark);
+  }
+  .option label:active {
+    transform: scale(0.96);
+  }
+  .option input:checked + label {
+    border-color: var(--color-paper);
+    background: var(--color-paper);
+    color: var(--color-deep);
+  }
+  .option input:focus-visible + label {
+    outline: 3px solid var(--color-paper);
+    outline-offset: 3px;
+  }
+  .hint,
+  .answer {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+  }
+  .hint {
+    bottom: 2rem;
+  }
+  .answer {
+    display: none;
+  }
+  .option input:checked ~ .answer {
+    display: block;
+  }
+  .switch:has(input:checked) .hint {
+    display: none;
+  }
+  :global(.motion) .option input:checked ~ .answer {
+    animation: answer 0.4s var(--ease-out-soft);
+  }
+  @keyframes answer {
+    from {
+      transform: translateY(0.75rem);
+    }
+  }
+</style>

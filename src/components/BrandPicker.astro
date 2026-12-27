@@ -11,11 +11,11 @@ const { lang, except } = Astro.props;
 const brands = (await listBrands(lang)).filter((item) => item.slug !== except);
 ---
 
-<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+<ul data-rise class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
   {brands.map((brand) => (
     <li>
       <a
-        class="flex min-h-16 items-center justify-center rounded-md border border-line bg-paper px-3 text-lg font-semibold text-ink no-underline transition-colors hover:border-deep hover:bg-mist"
+        class="tile flex min-h-20 items-center justify-center px-3 text-xl font-bold"
         href={localizedPath(brand.path, lang)}
       >
         {brand.data.name}

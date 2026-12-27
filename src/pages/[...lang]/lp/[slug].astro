@@ -4,6 +4,7 @@ import ContactButtons from '@/components/ContactButtons.astro';
 import Faq from '@/components/Faq.astro';
 import FaultPicker from '@/components/FaultPicker.astro';
 import LeadForm from '@/components/LeadForm.astro';
+import PageHero from '@/components/PageHero.astro';
 import PriceTable from '@/components/PriceTable.astro';
 import RichText from '@/components/RichText.astro';
 import { langs, localizedPath } from '@/i18n/ui.ts';
@@ -38,27 +39,24 @@ const meta: PageMeta = {
 ---
 
 <Base meta={meta}>
-  <section class="bg-mist">
-    <div class="wrap py-8 md:py-14">
-      <h1 class="max-w-4xl">{data.h1}</h1>
-      <p class="prose-col mt-4 mb-6 md:text-xl">{data.lead}</p>
-      <ContactButtons lang={lang} place="hero" />
-      <p class="mt-6">
-        <strong>
-          {t.priceFrom} <RichText text={facts.minPrice} lang={lang} />.
-        </strong>
-        {t.priceNote}.
-      </p>
-      <p class="mt-1">
-        {t.openHours}: <RichText text={facts.hours} lang={lang} />.
-      </p>
-    </div>
-  </section>
+  <PageHero lang={lang} title={data.h1} machine>
+    <p class="prose-col mt-4 mb-6 md:text-xl">{data.lead}</p>
+    <ContactButtons lang={lang} place="hero" />
+    <p class="mt-6">
+      <strong>
+        {t.priceFrom} <RichText text={facts.minPrice} lang={lang} />.
+      </strong>
+      {t.priceNote}.
+    </p>
+    <p class="mt-1">
+      {t.openHours}: <RichText text={facts.hours} lang={lang} />.
+    </p>
+  </PageHero>
 
   <section class="wrap py-10 md:py-14">
-    <ul class="grid gap-6 md:grid-cols-3">
+    <ul class="grid grid-cols-1 gap-4 md:grid-cols-3" data-rise>
       {data.points.map((point) => (
-        <li class="border-t-4 border-deep pt-3">
+        <li class="rounded-3xl bg-mist p-6">
           <h2 class="text-xl md:text-xl">{point.title}</h2>
           <p class="mt-1">
             <RichText text={point.text} lang={lang} />
@@ -88,12 +86,14 @@ const meta: PageMeta = {
     </p>
   </section>
 
-  <div class="bg-mist">
-    <div class="wrap grid items-start gap-12 py-12 md:py-16 lg:grid-cols-2">
-      <div class="rounded-md border border-line bg-paper p-5 md:p-8">
+  <div class="on-dark bg-deep text-paper">
+    <div class="wrap grid grid-cols-1 items-start gap-5 py-14 md:py-16 lg:grid-cols-2">
+      <div class="on-light rounded-3xl bg-paper p-6 text-ink md:p-10">
         <LeadForm lang={lang} path={path} />
       </div>
-      <Faq lang={lang} title={t.faqTitle} items={data.faq} />
+      <div class="on-light rounded-3xl bg-paper p-6 text-ink md:p-10">
+        <Faq lang={lang} title={t.faqTitle} items={data.faq} />
+      </div>
     </div>
   </div>
 </Base>

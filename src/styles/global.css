@@ -2,19 +2,23 @@
 
 @theme {
   --color-*: initial;
-  --color-ink: #10282c;
-  --color-soft: #48605f;
+  --color-ink: #0a1a3c;
+  --color-soft: #465878;
   --color-paper: #ffffff;
-  --color-mist: #eef4f3;
-  --color-line: #c9d8d6;
-  --color-field: #6b8482;
-  --color-deep: #0d5257;
-  --color-deep-dark: #093c40;
-  --color-call: #c2331f;
-  --color-call-dark: #9c2615;
+  --color-mist: #e4f2ff;
+  --color-line: #c2d6ee;
+  --color-field: #6a7fa6;
+  --color-deep: #1338d6;
+  --color-deep-dark: #0b2391;
+  --color-water: #62d2ff;
+  --color-call: #ff6b3d;
+  --color-call-light: #ff9068;
+  --color-alert: #bf2710;
   --color-warn: #fff3d6;
   --color-warn-line: #d9a21b;
   --font-sans: 'Golos Text', 'Golos Fallback', system-ui, sans-serif;
+  --font-display: 'Rubik', 'Rubik Fallback', 'Golos Text', system-ui, sans-serif;
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
   --breakpoint-xs: 26rem;
 }
 
@@ -23,6 +27,22 @@
   src: url('../assets/fonts/golos-text.woff2') format('woff2');
   font-weight: 400 900;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rubik';
+  src: url('../assets/fonts/rubik-800.woff2') format('woff2');
+  font-weight: 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Rubik Fallback';
+  src: local('Arial Bold'), local('Arial'), local('Liberation Sans Bold'), local('Roboto');
+  size-adjust: 104.1%;
+  ascent-override: 89.9%;
+  descent-override: 24%;
+  line-gap-override: 0%;
 }
 
 /* Метрики Arial подогнаны под Golos Text, чтобы строки не сдвигались после загрузки шрифта. */
@@ -55,10 +75,10 @@
   }
 
   h1 {
-    @apply text-[clamp(2rem,1.45rem+2.4vw,3.25rem)] leading-[1.1] font-[750] tracking-tight text-balance;
+    @apply font-display text-[clamp(2.125rem,1.4rem+3.1vw,4rem)] leading-[1.04] font-extrabold tracking-tight text-balance;
   }
   h2 {
-    @apply text-[clamp(1.5rem,1.25rem+1.1vw,2.125rem)] leading-tight font-bold tracking-tight text-balance;
+    @apply font-display text-[clamp(1.625rem,1.3rem+1.5vw,2.625rem)] leading-[1.1] font-extrabold tracking-tight text-balance;
   }
   h3 {
     @apply text-lg leading-snug font-semibold md:text-xl;
@@ -68,9 +88,11 @@
   h3,
   p,
   li,
-  td,
-  th,
   dd {
+    overflow-wrap: anywhere;
+  }
+  td,
+  th {
     overflow-wrap: break-word;
   }
 
@@ -89,6 +111,10 @@
   }
   .on-dark :focus-visible {
     outline-color: var(--color-paper);
+  }
+  /* Белая карточка внутри синего раздела. */
+  .on-light :focus-visible {
+    outline-color: var(--color-deep);
   }
 
   summary {
@@ -119,22 +145,79 @@
     max-width: 68ch;
   }
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-transparent px-5 py-2 text-center leading-tight font-semibold no-underline transition-colors;
+    @apply relative isolate inline-flex min-h-12 items-center justify-center gap-2 overflow-hidden rounded-full border-2 border-transparent px-6 py-2 text-center leading-tight font-semibold no-underline;
+    transition: transform 0.25s var(--ease-out-soft);
   }
   .btn-call {
-    @apply bg-call text-paper hover:bg-call-dark;
+    --fill: var(--color-call-light);
+    @apply bg-call text-ink;
   }
   .btn-line {
-    @apply border-deep bg-paper text-deep hover:bg-mist;
+    --fill: var(--color-mist);
+    @apply border-deep bg-paper text-deep;
   }
   .link {
     @apply text-deep underline decoration-1 underline-offset-4 hover:decoration-2;
   }
+  .on-dark .link {
+    @apply text-paper;
+  }
+  .on-light .link {
+    @apply text-deep;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .on-dark .btn-line {
+    @apply border-paper;
+  }
+
+  .tile {
+    --fill: var(--color-mist);
+    @apply relative isolate overflow-hidden rounded-3xl bg-paper text-ink no-underline;
+    box-shadow: inset 0 0 0 2px var(--color-line);
+    transition:
+      transform 0.35s var(--ease-out-soft),
+      box-shadow 0.35s;
+  }
+
+  /* Вода заливает кнопку или карточку от места, куда навели курсор. */
+  @media (hover: hover) {
+    .btn::before,
+    .tile::before {
+      content: '';
+      position: absolute;
+      z-index: -1;
+      left: var(--x, 50%);
+      top: var(--y, 100%);
+      width: 250%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--fill);
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.6s var(--ease-out-soft);
+    }
+    .btn:hover::before,
+    .tile:hover::before {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .tile:hover {
+      transform: translateY(-4px);
+      box-shadow: inset 0 0 0 2px var(--color-deep);
+    }
+    .tile:hover .tile-icon {
+      transform: rotate(-10deg) scale(1.12);
+    }
+  }
+  .tile-icon {
+    transition: transform 0.45s var(--ease-out-soft);
+  }
+
   .field {
-    @apply block min-h-12 w-full rounded-md border border-field bg-paper px-3 py-2 text-ink;
+    @apply block min-h-12 w-full rounded-xl border border-field bg-paper px-3 py-2 text-ink;
   }
   .field[aria-invalid='true'] {
-    @apply border-2 border-call;
+    @apply border-2 border-alert;
   }
   .ticks > li {
     @apply relative pl-7;
@@ -149,5 +232,48 @@
     outline: 2px dashed #b00020;
     color: #000;
     overflow-wrap: anywhere;
+  }
+}
+
+/*
+ * Движение. Класс motion ставит скрипт, если человек не просил систему уменьшить анимацию.
+ * Без скрипта и без класса всё видно сразу и стоит на месте.
+ */
+@layer components {
+  .motion .rise-later {
+    transform: translateY(2rem) scale(0.97);
+  }
+  /* Список внутри карточки, которая уже поднимается, отдельно не двигается. */
+  .motion [data-rise] [data-rise] .rise-later {
+    transform: none;
+  }
+  .motion [data-rise] > * {
+    transition: transform 0.7s var(--ease-out-soft);
+  }
+  .motion [data-rise] > :nth-child(4n + 2) {
+    transition-delay: 0.07s;
+  }
+  .motion [data-rise] > :nth-child(4n + 3) {
+    transition-delay: 0.14s;
+  }
+  .motion [data-rise] > :nth-child(4n) {
+    transition-delay: 0.21s;
+  }
+
+  /* Ответы в вопросах раскрываются плавно там, где браузер это умеет. */
+  @supports (interpolate-size: allow-keywords) {
+    .motion details[data-smooth] {
+      interpolate-size: allow-keywords;
+    }
+    .motion details[data-smooth]::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height 0.35s var(--ease-out-soft),
+        content-visibility 0.35s allow-discrete;
+    }
+    .motion details[data-smooth][open]::details-content {
+      height: auto;
+    }
   }
 }

@@ -85,7 +85,7 @@ export const collections = {
     loader: glob({ pattern: '{ru,ky}.yaml', base: './src/content/home' }),
     schema: z.strictObject({
       ...seo,
-      machine: z.strictObject({ title: text, panel: text, door: text, drum: text, pump: text }),
+      machine: z.strictObject({ title: text, hint: text, more: text }),
       faults: z.strictObject({ title: text, text }),
       prices: z.strictObject({ title: text, text }),
       steps: z.strictObject({ title: text, items: titled.length(4) }),

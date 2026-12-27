@@ -1,10 +1,10 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import Breadcrumbs from '@/components/Breadcrumbs.astro';
 import ContactButtons from '@/components/ContactButtons.astro';
 import Faq from '@/components/Faq.astro';
 import FaultPicker from '@/components/FaultPicker.astro';
 import LeadForm from '@/components/LeadForm.astro';
+import PageHero from '@/components/PageHero.astro';
 import PriceTable from '@/components/PriceTable.astro';
 import RichText from '@/components/RichText.astro';
 import { localizedPath, type Lang } from '@/i18n/ui.ts';
@@ -20,17 +20,17 @@ const { lang, slug, data } = Astro.props;
 const { t } = pageContext(lang);
 ---
 
-<div class="wrap py-6 md:py-10">
-  <Breadcrumbs lang={lang} current={data.card} />
-  <h1>{data.h1}</h1>
+<PageHero lang={lang} title={data.h1} crumb={data.card} fault={slug} machine>
   <p class="prose-col mt-5 mb-6 md:text-xl">
     <RichText text={data.lead} lang={lang} />
   </p>
   <ContactButtons lang={lang} place="hero" />
+</PageHero>
 
+<div class="wrap pb-14 md:pb-20">
   <div class="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_20rem]">
     <article class="prose-col grid grid-cols-1 gap-10">
-      <section class="rounded-md border-l-4 border-warn-line bg-warn p-5" aria-labelledby="safety">
+      <section class="rounded-3xl bg-warn p-6" aria-labelledby="safety">
         <h2 id="safety" class="mb-2 text-xl md:text-xl">
           {t.fault.warning}
         </h2>
@@ -92,7 +92,7 @@ const { t } = pageContext(lang);
       </section>
       <Faq lang={lang} title={t.fault.faq} items={data.faq} />
     </article>
-    <aside class="rounded-md bg-mist p-5 lg:sticky lg:top-6">
+    <aside class="[&_h2]:text-2xl rounded-3xl bg-mist p-6 lg:sticky lg:top-20">
       <LeadForm lang={lang} path={`/${slug}/`} issue={slug} />
     </aside>
   </div>

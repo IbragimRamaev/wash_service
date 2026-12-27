@@ -1,0 +1,418 @@
+---
+import type { Lang } from '@/i18n/ui.ts';
+import { pageContext } from '@/lib/page.ts';
+
+interface Props {
+  lang: Lang;
+  /** Какую поломку показывать. На главной её выбирают переключателями #m-<поломка>. */
+  fault?: string | undefined;
+}
+
+const { lang, fault } = Astro.props;
+const { t } = pageContext(lang);
+const holes = Array.from({ length: 12 }, (_, index) => {
+  const angle = (index * Math.PI) / 6;
+  return { x: Math.round(200 + 66 * Math.cos(angle)), y: Math.round(262 + 66 * Math.sin(angle)) };
+});
+---
+
+<div class="machine" data-machine data-fault={fault}>
+  <svg class="block h-auto w-full" viewBox="0 0 400 500" aria-hidden="true">
+    <defs>
+      <clipPath id="glass">
+        <circle cx="200" cy="262" r="92"></circle>
+      </clipPath>
+      <linearGradient id="enamel" x2="1" y2="1">
+        <stop stop-color="#fff"></stop>
+        <stop offset="1" stop-color="#cfe2f7"></stop>
+      </linearGradient>
+      <linearGradient id="chrome" x2="1" y2="1">
+        <stop stop-color="#f7fbff"></stop>
+        <stop offset=".5" stop-color="#9fb9da"></stop>
+        <stop offset="1" stop-color="#5f7fae"></stop>
+      </linearGradient>
+      <linearGradient id="water" x2="0" y2="1">
+        <stop stop-color="#7fe0ff"></stop>
+        <stop offset="1" stop-color="#1f8df0"></stop>
+      </linearGradient>
+    </defs>
+
+    <ellipse cx="206" cy="456" rx="178" ry="14" fill="#0b2391"></ellipse>
+    <g class="puddle">
+      <path
+        d="M58 462c10-16 60-12 92-14s90-10 140-2 88 6 84 20-60 20-128 22S40 484 58 462Z"
+        fill="#62d2ff"
+      ></path>
+      <path
+        d="M96 464c30-8 70-6 104-8"
+        stroke="#fff"
+        stroke-width="4"
+        stroke-linecap="round"
+        fill="none"
+      ></path>
+    </g>
+
+    <g class="body">
+      <path d="M72 436h34v18H72zM294 436h34v18h-34z" fill="#0a1a3c"></path>
+      <rect x="40" y="26" width="320" height="416" rx="30" fill="url(#enamel)"></rect>
+      <path
+        d="M330 26a30 30 0 0 1 30 30v356a30 30 0 0 1-30 30h-18V26Z"
+        fill="#b4cdeb"
+        opacity=".55"
+      ></path>
+      <path d="M40 110h320" stroke="#a9c3e3" stroke-width="3"></path>
+      <rect
+        x="62"
+        y="48"
+        width="92"
+        height="40"
+        rx="9"
+        fill="#e4f2ff"
+        stroke="#a9c3e3"
+        stroke-width="3"
+      ></rect>
+      <path d="M92 78h32" stroke="#6a7fa6" stroke-width="5" stroke-linecap="round"></path>
+      <circle cx="192" cy="68" r="22" fill="url(#chrome)"></circle>
+      <path
+        class="knob"
+        d="M192 52v13"
+        stroke="#0a1a3c"
+        stroke-width="5"
+        stroke-linecap="round"
+      ></path>
+      <rect x="236" y="48" width="104" height="40" rx="9" fill="#0a1a3c"></rect>
+      <g class="display" fill="#62d2ff">
+        <rect x="248" y="60" width="13" height="16" rx="3"></rect>
+        <rect x="267" y="60" width="13" height="16" rx="3"></rect>
+        <rect x="286" y="60" width="13" height="16" rx="3"></rect>
+        <circle class="lamp" cx="322" cy="68" r="6" fill="#ff6b3d"></circle>
+      </g>
+      <path
+        class="frost"
+        d="M288 55v26M277 61.500l22 13M299 61.500l-22 13"
+        stroke="#fff"
+        stroke-width="3.500"
+        stroke-linecap="round"
+      ></path>
+
+      <circle cx="206" cy="270" r="126" fill="#0a1a3c" opacity=".18"></circle>
+      <circle cx="200" cy="262" r="126" fill="url(#chrome)"></circle>
+      <circle cx="200" cy="262" r="108" fill="#e9f3fd"></circle>
+      <circle cx="200" cy="262" r="96" fill="#0a1a3c"></circle>
+      <g clip-path="url(#glass)">
+        <circle cx="200" cy="262" r="92" fill="#17317f"></circle>
+        <g class="drum" data-drum>
+          <circle cx="200" cy="262" r="92" fill="none"></circle>
+          <g fill="#0a1a3c">
+            {holes.map((hole) => (
+              <circle cx={hole.x} cy={hole.y} r="5" />
+            ))}
+          </g>
+          <path
+            d="M200 170v30M120 308l26-15M280 308l-26-15"
+            stroke="#5f7fae"
+            stroke-width="12"
+            stroke-linecap="round"
+          ></path>
+        </g>
+        <g class="clothes">
+          <circle cx="200" cy="262" r="92" fill="none"></circle>
+          <path
+            d="M150 292c-8-22 20-40 40-28s34-4 46 14-12 44-42 42-38-8-44-28Z"
+            fill="#ff6b3d"
+          ></path>
+          <path d="M206 262c14-18 44-14 50 8s-18 34-36 30-26-24-14-38Z" fill="#fff"></path>
+          <path d="M146 300c10-14 34-12 44 0s4 26-14 28-38-12-30-28Z" fill="#ffd84d"></path>
+          <path
+            d="M160 288c12-8 24-6 34 2"
+            stroke="#c9441a"
+            stroke-width="4"
+            stroke-linecap="round"
+            fill="none"
+          ></path>
+        </g>
+        <g class="water">
+          <path
+            data-water
+            d="M100 272c25-14 50-14 75 0s50 14 75 0 35-14 50-6v160H100Z"
+            fill="url(#water)"
+            fill-opacity=".72"
+          ></path>
+          <g class="suds" fill="#fff" fill-opacity=".85">
+            <circle cx="142" cy="318" r="6"></circle>
+            <circle cx="176" cy="336" r="4"></circle>
+            <circle cx="222" cy="322" r="7"></circle>
+            <circle cx="252" cy="306" r="4"></circle>
+          </g>
+        </g>
+        <path class="ice" d="M108 262h184v100H108Z" fill="#d9f4ff" fill-opacity=".55"></path>
+      </g>
+      <path
+        d="M130 226a80 80 0 0 1 46-42"
+        stroke="#fff"
+        stroke-width="10"
+        stroke-linecap="round"
+        fill="none"
+        opacity=".85"
+      ></path>
+      <g class="handle">
+        <rect x="300" y="238" width="22" height="50" rx="11" fill="#0a1a3c"></rect>
+      </g>
+      <g class="lock">
+        <circle cx="311" cy="263" r="34" fill="#ff6b3d"></circle>
+        <path
+          d="M301 261v-9a10 10 0 0 1 20 0v9"
+          stroke="#0a1a3c"
+          stroke-width="5"
+          fill="none"
+        ></path>
+        <rect x="294" y="260" width="34" height="24" rx="5" fill="#0a1a3c"></rect>
+      </g>
+      <rect
+        x="284"
+        y="398"
+        width="54"
+        height="28"
+        rx="7"
+        fill="#e4f2ff"
+        stroke="#a9c3e3"
+        stroke-width="3"
+      ></rect>
+      <g class="drops" fill="#62d2ff">
+        <path d="M150 384c8 12 12 17 12 24a12 12 0 0 1-24 0c0-7 4-12 12-24Z"></path>
+        <path d="M206 392c7 10 10 15 10 21a10 10 0 0 1-20 0c0-6 3-11 10-21Z"></path>
+        <path d="M254 382c6 9 9 13 9 18a9 9 0 0 1-18 0c0-5 3-9 9-18Z"></path>
+      </g>
+    </g>
+    <g class="noise" stroke="#62d2ff" stroke-width="8" stroke-linecap="round" fill="none">
+      <path d="M22 180c-14 22-14 52 0 74M378 180c14 22 14 52 0 74"></path>
+      <path d="M22 300c-9 14-9 34 0 48M378 300c9 14 9 34 0 48"></path>
+    </g>
+  </svg>
+  <p class="mt-2 text-center">
+    <button
+      type="button"
+      class="min-h-11 cursor-pointer px-3 text-base text-paper underline decoration-paper/50 underline-offset-4 hover:decoration-paper"
+      data-motion-toggle
+      data-play={t.motion.play}
+      hidden
+    >
+      {t.motion.pause}
+    </button>
+  </p>
+</div>
+
+<style>
+  .drum,
+  .clothes {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .water {
+    transition: transform 1.1s var(--ease-out-soft);
+  }
+  .display,
+  .drum,
+  .knob {
+    transition: opacity 0.4s;
+  }
+  .frost,
+  .ice,
+  .lock,
+  .noise,
+  .drops,
+  .puddle {
+    opacity: 0;
+    transition: opacity 0.4s;
+  }
+  .puddle {
+    transform-box: fill-box;
+    transform-origin: 60% 40%;
+  }
+
+  /* Состояния видны и без движения. */
+  .machine[data-fault='ne-slivaet-vodu'] .water,
+  :global(body:has(#m-ne-slivaet-vodu:checked)) .water {
+    transform: translateY(-58px);
+  }
+  .machine[data-fault='ne-greet-vodu'] :is(.frost, .ice) {
+    opacity: 1;
+  }
+  .machine[data-fault='ne-greet-vodu'] .display {
+    opacity: 0;
+  }
+  .machine[data-fault='ne-otzhimaet'] .water {
+    transform: translateY(-12px);
+  }
+  .machine[data-fault='ne-krutit-baraban'] .clothes,
+  :global(body:has(#m-ne-krutit-baraban:checked)) .clothes {
+    transform: translateY(26px);
+  }
+  .machine[data-fault='techet'] :is(.drops, .puddle),
+  :global(body:has(#m-techet:checked)) :is(.drops, .puddle) {
+    opacity: 1;
+  }
+  .machine[data-fault='shumit'] .noise,
+  :global(body:has(#m-shumit:checked)) .noise {
+    opacity: 1;
+  }
+  .machine[data-fault='ne-otkryvaetsya-dverca'] .lock {
+    opacity: 1;
+  }
+  .machine[data-fault='ne-vklyuchaetsya'] .display,
+  :global(body:has(#m-ne-vklyuchaetsya:checked)) .display {
+    opacity: 0;
+  }
+  .machine[data-fault='ne-vklyuchaetsya'] .water,
+  :global(body:has(#m-ne-vklyuchaetsya:checked)) .water {
+    transform: translateY(120px);
+  }
+
+  /* Движение: только с классом motion и пока машина на экране. */
+  :global(.motion) .machine:global(.live) .drum {
+    animation: spin 9s linear infinite;
+  }
+  :global(.motion) .machine:global(.live) .clothes {
+    animation: tumble 4.5s ease-in-out infinite;
+  }
+  :global(.motion) .machine:global(.live) .lamp {
+    animation: blink 1.6s steps(2, jump-none) infinite;
+  }
+  :global(.motion) .machine:global(.live) .suds circle {
+    animation: bubble 3.2s ease-in infinite;
+  }
+  .suds circle:nth-child(2) {
+    animation-delay: -1.1s !important;
+  }
+  .suds circle:nth-child(3) {
+    animation-delay: -2s !important;
+  }
+  .suds circle:nth-child(4) {
+    animation-delay: -2.7s !important;
+  }
+  /* Барабан не крутится: дёргается и встаёт. */
+  :global(.motion) .machine[data-fault='ne-krutit-baraban']:global(.live) .drum,
+  :global(.motion body:has(#m-ne-krutit-baraban:checked)) .machine:global(.live) .drum,
+  :global(.motion) .machine[data-fault='ne-otzhimaet']:global(.live) .drum {
+    animation: stuck 1.8s ease-in-out infinite;
+  }
+  :global(.motion) .machine[data-fault='ne-krutit-baraban']:global(.live) .clothes,
+  :global(.motion body:has(#m-ne-krutit-baraban:checked)) .machine:global(.live) .clothes,
+  :global(.motion) .machine[data-fault='ne-slivaet-vodu']:global(.live) :is(.drum, .clothes),
+  :global(.motion body:has(#m-ne-slivaet-vodu:checked)) .machine:global(.live) :is(.drum, .clothes),
+  :global(.motion) .machine[data-fault='ne-vklyuchaetsya']:global(.live) :is(.drum, .clothes),
+  :global(.motion body:has(#m-ne-vklyuchaetsya:checked))
+    .machine:global(.live)
+    :is(.drum, .clothes),
+  :global(.motion)
+    .machine[data-fault='ne-otkryvaetsya-dverca']:global(.live)
+    :is(.drum, .clothes) {
+    animation: none;
+  }
+  :global(.motion) .machine[data-fault='shumit']:global(.live) .body,
+  :global(.motion body:has(#m-shumit:checked)) .machine:global(.live) .body {
+    animation: shake 0.28s linear infinite;
+  }
+  :global(.motion) .machine[data-fault='shumit']:global(.live) .noise,
+  :global(.motion body:has(#m-shumit:checked)) .machine:global(.live) .noise {
+    animation: blink 0.8s ease-in-out infinite alternate;
+  }
+  :global(.motion) .machine[data-fault='techet']:global(.live) .drops path,
+  :global(.motion body:has(#m-techet:checked)) .machine:global(.live) .drops path {
+    animation: drip 1.3s ease-in infinite;
+  }
+  .drops path:nth-child(2) {
+    animation-delay: -0.5s !important;
+  }
+  .drops path:nth-child(3) {
+    animation-delay: -0.9s !important;
+  }
+  :global(.motion) .machine[data-fault='techet']:global(.live) .puddle,
+  :global(.motion body:has(#m-techet:checked)) .machine:global(.live) .puddle {
+    animation: spread 1.6s var(--ease-out-soft);
+  }
+  :global(.motion) .machine[data-fault='ne-otkryvaetsya-dverca']:global(.live) .lock {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: rattle 2s ease-in-out infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+  @keyframes tumble {
+    0%,
+    100% {
+      transform: rotate(-16deg);
+    }
+    50% {
+      transform: rotate(38deg) translateY(-12px);
+    }
+  }
+  @keyframes stuck {
+    0%,
+    45%,
+    100% {
+      transform: rotate(0);
+    }
+    15% {
+      transform: rotate(14deg);
+    }
+    28% {
+      transform: rotate(-5deg);
+    }
+  }
+  @keyframes blink {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.3;
+    }
+  }
+  @keyframes bubble {
+    from {
+      transform: translateY(24px);
+    }
+    to {
+      transform: translateY(-56px);
+      opacity: 0;
+    }
+  }
+  @keyframes shake {
+    25% {
+      transform: translate(-3px, 1px) rotate(-0.5deg);
+    }
+    75% {
+      transform: translate(3px, -1px) rotate(0.5deg);
+    }
+  }
+  @keyframes drip {
+    to {
+      transform: translateY(66px);
+      opacity: 0.2;
+    }
+  }
+  @keyframes spread {
+    from {
+      transform: scale(0.15);
+    }
+  }
+  @keyframes rattle {
+    0%,
+    60%,
+    100% {
+      transform: rotate(0);
+    }
+    68%,
+    84% {
+      transform: rotate(-9deg);
+    }
+    76%,
+    92% {
+      transform: rotate(9deg);
+    }
+  }
+</style>

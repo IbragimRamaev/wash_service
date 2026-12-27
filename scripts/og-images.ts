@@ -8,16 +8,18 @@ import sharp from 'sharp';
 const root = new URL('..', import.meta.url).pathname;
 const client = `${root}dist/client/`;
 const font = readFileSync(`${root}src/assets/fonts/golos-text.woff2`).toString('base64');
+const display = readFileSync(`${root}src/assets/fonts/rubik-800.woff2`).toString('base64');
 const logo = readFileSync(`${root}public/favicon.svg`, 'utf8');
 
 const html = (title: string, city: string) => `<!doctype html><style>
 @font-face { font-family: Golos; src: url(data:font/woff2;base64,${font}); font-weight: 400 900; }
+@font-face { font-family: Rubik; src: url(data:font/woff2;base64,${display}); font-weight: 800; }
 * { margin: 0; box-sizing: border-box; }
 body { width: 1200px; height: 630px; padding: 72px; display: flex; flex-direction: column;
-  justify-content: space-between; background: #eef4f3; color: #10282c; font-family: Golos;
-  border-left: 28px solid #c2331f; }
-h1 { font-size: ${title.length > 48 ? 72 : 84}px; line-height: 1.08; font-weight: 750; letter-spacing: -0.02em; text-wrap: balance; }
-p { display: flex; align-items: center; gap: 24px; font-size: 38px; font-weight: 600; color: #0d5257; }
+  justify-content: space-between; background: #1338d6; color: #fff; font-family: Golos;
+  border-left: 28px solid #ff6b3d; }
+h1 { font-size: ${title.length > 48 ? 72 : 84}px; line-height: 1.08; font-family: Rubik; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+p { display: flex; align-items: center; gap: 24px; font-size: 38px; font-weight: 600; color: #fff; }
 svg { width: 84px; }
 </style><h1>${title}</h1><p>${logo}${city}</p>`;
 

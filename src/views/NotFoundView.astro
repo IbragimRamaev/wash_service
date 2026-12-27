@@ -2,6 +2,7 @@
 import BrandPicker from '@/components/BrandPicker.astro';
 import ContactButtons from '@/components/ContactButtons.astro';
 import FaultPicker from '@/components/FaultPicker.astro';
+import PageHero from '@/components/PageHero.astro';
 import { localizedPath, type Lang } from '@/i18n/ui.ts';
 import { pageContext, type PageMeta } from '@/lib/page.ts';
 import Base from '@/layouts/Base.astro';
@@ -33,10 +34,11 @@ const meta: PageMeta = {
 ---
 
 <Base meta={meta}>
-  <div class="wrap py-10 md:py-16">
-    <h1>{text.title}</h1>
+  <PageHero lang={lang} title={text.title} fault="ne-vklyuchaetsya" machine>
     <p class="prose-col mt-5 mb-6">{text.lead}</p>
     <ContactButtons lang={lang} place="not_found" />
+  </PageHero>
+  <div class="wrap pb-14 md:pb-20">
     <h2 class="mt-12 mb-5">{t.nav.faults}</h2>
     <FaultPicker lang={lang} />
     <h2 class="mt-12 mb-5">{t.nav.brands}</h2>

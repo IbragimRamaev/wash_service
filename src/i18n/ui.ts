@@ -162,6 +162,7 @@ const ru = {
   },
   photoSlot: 'Место для фото',
   since: 'Год начала работы:',
+  motion: { pause: 'Остановить анимацию', play: 'Включить анимацию' },
 };
 
 export type UiStrings = typeof ru;
@@ -324,6 +325,7 @@ const ky: UiStrings = {
   },
   photoSlot: 'Сүрөт үчүн орун',
   since: 'Иштей баштаган жылыбыз:',
+  motion: { pause: 'Анимацияны токтотуу', play: 'Анимацияны күйгүзүү' },
 };
 
 export const ui: Record<Lang, UiStrings> = { ru, ky };
