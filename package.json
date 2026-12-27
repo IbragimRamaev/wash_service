@@ -18,7 +18,7 @@
     "typecheck": "astro check && tsc --noEmit",
     "test:unit": "vitest run --project unit",
     "test:build": "vitest run --project build",
-    "test:e2e": "playwright test",
+    "test:e2e": "node scripts/e2e.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "check:launch": "node scripts/check-launch.ts",
     "check:ads": "node scripts/check-ads.ts",

@@ -1,7 +1,6 @@
 {
   "extends": "astro/tsconfigs/strictest",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules"],
+  "include": [".astro/types.d.ts", "*.ts", "*.js", "*.cjs", "scripts", "server", "src", "tests"],
   "compilerOptions": {
     "allowImportingTsExtensions": true,
     "checkJs": true,

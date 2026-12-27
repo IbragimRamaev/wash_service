@@ -28,15 +28,17 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 
 let count = 0;
 for (const file of globSync('**/index.html', { cwd: client })) {
-  const document = parse(readFileSync(client + file, 'utf8'));
-  const image = document.querySelector('meta[property="og:image"]')?.getAttribute('content');
-  const title = document.querySelector('h1')?.text.trim();
+  const dom = parse(readFileSync(client + file, 'utf8'));
+  const image = dom.querySelector('meta[property="og:image"]')?.getAttribute('content');
+  const title = dom.querySelector('h1')?.text.trim();
   if (!image || !title) continue;
   const isKyrgyz = file.startsWith('ky/');
   await page.setContent(
     html(title, isKyrgyz ? 'Бишкек. Үйүңүзгө барып оңдойбуз' : 'Бишкек. Ремонт у вас дома'),
   );
-  await page.evaluate(() => document.fonts.ready.then(() => null));
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+  });
   await sharp(await page.screenshot())
     .png({ palette: true, colours: 64 })
     .toFile(`${root}public/og/${image.split('/').at(-1)}`);

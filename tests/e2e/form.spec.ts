@@ -9,7 +9,7 @@ test('заявка доходит, конверсия считается оди�
   await page.goto('/techet/?utm_source=google&gclid=test-click');
   await chooseCookies(page, 'granted');
   await phoneField(page).fill(phone.local);
-  await page.getByLabel(/^Имя/).fill('Тест');
+  await page.getByRole('textbox', { name: /^Имя/ }).fill('Тест');
   await submitButton(page).click();
   await expect(page).toHaveURL('/spasibo/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/спасибо/);
@@ -53,7 +53,7 @@ test('если каналы не приняли заявку, данные ос�
   await page.goto('/');
   await chooseCookies(page, 'denied');
   await phoneField(page).fill(phone.local);
-  await page.getByLabel(/^Комментарий/).fill('[fail] не включается');
+  await page.getByRole('textbox', { name: /^Комментарий/ }).fill('[fail] не включается');
   await submitButton(page).click();
   await expect(alertBox(page)).toBeVisible();
   await expect(alertBox(page)).toBeFocused();
@@ -65,7 +65,7 @@ test('если каналы не приняли заявку, данные ос�
   expect(await messagesFor(page, phone.full)).toEqual([]);
 
   // Та же форма отправляется, когда связь восстановилась.
-  await page.getByLabel(/^Комментарий/).fill('');
+  await page.getByRole('textbox', { name: /^Комментарий/ }).fill('');
   await submitButton(page).click();
   await expect(page).toHaveURL('/spasibo/');
   expect(await messagesFor(page, phone.full)).toHaveLength(1);
@@ -80,6 +80,22 @@ test('сервер недоступен: форма не теряет данны
   await expect(alertBox(page)).toBeVisible();
   await expect(phoneField(page)).not.toHaveValue('');
   await expect(submitButton(page)).toHaveText('Отправить заявку');
+});
+
+test('отправка сразу после ввода не теряет нажатие', async ({ page }) => {
+  // Кнопка у нижнего края: раньше здесь появлялась панель «Позвонить» и перехватывала клик.
+  await page.goto('/ceny/');
+  await chooseCookies(page, 'denied');
+  await phoneField(page).fill('123');
+  const button = submitButton(page);
+  await button.evaluate((node) => node.scrollIntoView({ block: 'end', behavior: 'instant' }));
+  await phoneField(page).evaluate((node) => node.focus({ preventScroll: true }));
+  const box = await button.boundingBox();
+  await page.mouse.move((box?.x ?? 0) + 40, (box?.y ?? 0) + (box?.height ?? 0) / 2);
+  await page.mouse.down();
+  await page.waitForTimeout(60);
+  await page.mouse.up();
+  await expect(alertBox(page)).toBeVisible();
 });
 
 test('двойное нажатие создаёт одну заявку', async ({ page, phone }) => {

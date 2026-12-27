@@ -5,6 +5,7 @@ import {
   rememberAttribution,
 } from '@/lib/analytics/attribution.ts';
 import { rememberSuccess, takeSuccess } from '@/lib/analytics/events.ts';
+import { safeStorage } from '@/lib/analytics/storage.ts';
 
 class FakeStorage implements Storage {
   readonly #items = new Map<string, string>();
@@ -50,6 +51,16 @@ describe('рекламные метки', () => {
     rememberAttribution(store, '', false);
     expect(store.length).toBe(0);
   });
+});
+
+it('запрещённое браузером хранилище не ломает сайт', () => {
+  const storage = safeStorage(() => {
+    throw new DOMException('denied', 'SecurityError');
+  });
+  storage.setItem('a', '1');
+  expect(storage.getItem('a')).toBe('1');
+  storage.removeItem('a');
+  expect(storage.getItem('a')).toBeNull();
 });
 
 it('успех заявки выдаётся один раз', () => {

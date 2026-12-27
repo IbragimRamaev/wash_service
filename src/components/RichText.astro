@@ -15,11 +15,8 @@ const todoClass = import.meta.env.DEV ? 'todo' : undefined;
 
 {parts.map((part) => {
   if (part.type === 'link')
-    return (
-      <a class="link" href={part.href}>
-        {part.text}
-      </a>
-    );
+    // set:text, потому что перенос строки внутри ссылки дал бы пробел перед точкой.
+    return <a class="link" href={part.href} set:text={part.text} />;
   if (part.type === 'strong') return <strong>{part.text}</strong>;
   if (part.type === 'todo' && todoClass) return <span class={todoClass}>{part.text}</span>;
   return part.text;

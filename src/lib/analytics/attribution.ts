@@ -1,4 +1,5 @@
 import { attributionKeys, type Attribution } from '../leads/attribution-keys.ts';
+import type { Store } from './storage.ts';
 
 export function parseAttribution(search: string): Attribution {
   const params = new URLSearchParams(search);
@@ -11,7 +12,6 @@ export function parseAttribution(search: string): Attribution {
 }
 
 const STORAGE_KEY = 'ad_click';
-type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
 /** Сохраняет метки для следующих страниц, только если человек разрешил рекламные cookie. */
 export function rememberAttribution(store: Store, search: string, allowed: boolean): void {

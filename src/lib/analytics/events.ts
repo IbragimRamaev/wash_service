@@ -1,3 +1,5 @@
+import type { Store } from './storage.ts';
+
 export type EventName =
   'call_click' | 'whatsapp_click' | 'telegram_click' | 'form_start' | 'lead_success' | 'lead_error';
 
@@ -39,11 +41,11 @@ export function trackLink(link: HTMLElement): void {
 const SUCCESS_KEY = 'lead_success';
 
 /** Запоминает успешную заявку, чтобы страница «Спасибо» отправила событие ровно один раз. */
-export function rememberSuccess(store: Storage, params: EventParams): void {
+export function rememberSuccess(store: Store, params: EventParams): void {
   store.setItem(SUCCESS_KEY, JSON.stringify(params));
 }
 
-export function takeSuccess(store: Storage): EventParams | null {
+export function takeSuccess(store: Store): EventParams | null {
   const saved = store.getItem(SUCCESS_KEY);
   store.removeItem(SUCCESS_KEY);
   if (!saved) return null;

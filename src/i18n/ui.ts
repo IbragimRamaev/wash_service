@@ -161,6 +161,7 @@ const ru = {
     settings: 'Настройки cookie',
   },
   photoSlot: 'Место для фото',
+  since: 'Год начала работы:',
 };
 
 export type UiStrings = typeof ru;
@@ -322,6 +323,7 @@ const ky: UiStrings = {
     settings: 'Cookie жөндөөлөрү',
   },
   photoSlot: 'Сүрөт үчүн орун',
+  since: 'Иштей баштаган жылыбыз:',
 };
 
 export const ui: Record<Lang, UiStrings> = { ru, ky };

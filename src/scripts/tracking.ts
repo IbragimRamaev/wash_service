@@ -1,4 +1,5 @@
 import { takeSuccess, track, trackLink } from '@/lib/analytics/events.ts';
+import { session } from './storage.ts';
 
 const GTM_DELAY_MS = 3500;
 
@@ -37,7 +38,7 @@ export function initTracking(): void {
 
   const isThanksPage = document.body.dataset['pageType'] === 'thanks';
   if (isThanksPage) {
-    const success = takeSuccess(sessionStorage);
+    const success = takeSuccess(session);
     if (success) track('lead_success', success);
   }
 

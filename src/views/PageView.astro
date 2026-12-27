@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { lang, slug, data } = Astro.props;
-const { t } = pageContext(lang);
+const { t, facts } = pageContext(lang);
 const has = (block: (typeof data.blocks)[number]) => data.blocks.includes(block);
 const showPhotos =
   has('photos') && (import.meta.env.DEV || Object.keys(business.photos).length > 0);
@@ -31,6 +31,11 @@ const showPhotos =
   <p class="prose-col mt-5 md:text-xl">
     <RichText text={data.lead} lang={lang} />
   </p>
+  {slug === 'o-servise' && facts.foundedYear && (
+    <p class="mt-4">
+      {t.since} <strong>{facts.foundedYear}</strong>
+    </p>
+  )}
 
   {has('prices') && (
     <div class="mt-8">

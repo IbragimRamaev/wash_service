@@ -227,6 +227,16 @@ describe('handleLead', () => {
     expect(notifier.send).toHaveBeenCalledTimes(2);
   });
 
+  it('исправленная заявка с тем же ключом доставляется заново', async () => {
+    const { deps, notifier } = setup();
+    await handleLead(json(valid), '1.1.1.1', deps);
+    await handleLead(json({ ...valid, phone: '0555 000 111' }), '1.1.1.1', deps);
+    expect(notifier.send.mock.calls.map(([sent]) => sent.phone)).toEqual([
+      '+996700123456',
+      '+996555000111',
+    ]);
+  });
+
   it.each([
     ['ловушка', { ...valid, website: 'spam' }, 400, 'rejected'],
     ['слишком быстро', { ...valid, elapsed: '100' }, 400, 'too_fast'],
@@ -301,7 +311,10 @@ describe('handleLead', () => {
   it('без JavaScript: возвращает форму с введёнными данными и экранирует их', async () => {
     const { deps } = setup();
     const response = await handleLead(
-      form({ phone: '12', name: '"><script>alert(1)</script>', issue: 'techet' }),
+      form(
+        { phone: '12', name: '"><script>alert(1)</script>', issue: 'techet' },
+        { referer: 'https://example.kg/techet/?gclid=xyz' },
+      ),
       '1.1.1.1',
       deps,
     );
@@ -309,6 +322,7 @@ describe('handleLead', () => {
     expect(response.status).toBe(422);
     expect(html).not.toContain('<script>');
     expect(html).toContain('value="12"');
+    expect(html).toContain('name="gclid" value="xyz"');
     expect(html).toContain('value="techet" selected');
     expect(html).toContain('aria-invalid="true"');
   });

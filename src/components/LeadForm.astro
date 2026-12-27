@@ -2,7 +2,6 @@
 import { localizedPath, type Lang } from '@/i18n/ui.ts';
 import { HONEYPOT_FIELD, issueIds } from '@/lib/leads/schema.ts';
 import { pageContext } from '@/lib/page.ts';
-import RichText from './RichText.astro';
 
 interface Props {
   lang: Lang;
@@ -111,17 +110,15 @@ const messages = JSON.stringify({ ...t.formErrors, ...t.fieldErrors, sending: t.
       hidden
     >
       <p class="font-semibold" data-form-error-text></p>
-      <p class="mt-2">
-        {t.form.helpContact}
+      <p class="mt-2">{t.form.helpContact}</p>
+      <p class="mt-1 flex flex-wrap gap-x-6 gap-y-2">
         <a
           class="link font-semibold"
           href={facts.phoneHref}
           data-track="call_click"
           data-place="form_error"
-        >
-          <RichText text={facts.phone} lang={lang} />
-        </a>
-        ,
+          set:text={facts.phone}
+        />
         <a
           class="link font-semibold"
           href={facts.whatsappHref}
@@ -138,10 +135,7 @@ const messages = JSON.stringify({ ...t.formErrors, ...t.fieldErrors, sending: t.
     </button>
     <p class="text-base text-soft">
       {t.form.consentBefore}
-      <a class="link" href={localizedPath('/politika/', lang)}>
-        {t.form.consentLink}
-      </a>
-      .
+      <a class="link" href={localizedPath('/politika/', lang)} set:text={t.form.consentLink} />.
     </p>
   </form>
 </section>

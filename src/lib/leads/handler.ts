@@ -118,7 +118,8 @@ export async function handleLead(
   if (body === null) return fail('too_large');
   const parsed = parseBody(body, isJson);
   if (!parsed) return fail('bad_request');
-  fields = parsed;
+  // Метки из Referer возвращаются в форму, иначе они потеряются при повторной отправке.
+  fields = { ...parsed, ...readAttribution(parsed, request.headers.get('referer')) };
 
   if (fields[HONEYPOT_FIELD]) return fail('rejected');
   // Без JavaScript время заполнения неизвестно, тогда работают остальные проверки.
@@ -133,7 +134,8 @@ export async function handleLead(
 
   const fingerprint = createHash('sha256').update(JSON.stringify(validation.data)).digest('hex');
   const clientKey = fields['key'];
-  const key = clientKey && /^[\w-]{16,64}$/.test(clientKey) ? clientKey : fingerprint;
+  // Содержимое входит в ключ: исправленная заявка с той же страницы считается новой.
+  const key = `${clientKey?.slice(0, 64) ?? ''}:${fingerprint}`;
 
   let refusal: LeadErrorCode = 'delivery';
   const id = await deps.idempotency.once(key, async () => {
@@ -154,7 +156,7 @@ export async function handleLead(
       receivedAt: new Date(),
       lang: fields['lang'] === 'ky' ? 'ky' : 'ru',
       page: readPage(fields['page']),
-      attribution: readAttribution(fields, request.headers.get('referer')),
+      attribution: readAttribution(fields, null),
     };
     const channel = await deliverLead(lead, deps.notifiers, deps.log, deps.delivery);
     return channel ? lead.id : null;

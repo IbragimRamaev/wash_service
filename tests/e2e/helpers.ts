@@ -7,12 +7,14 @@ export const test = base.extend<{
   phone: { local: string; full: string };
   consoleErrors: string[];
 }>({
-  extraHTTPHeaders: async ({}, use, info) => {
+  extraHTTPHeaders: async ({ browserName }, use, info) => {
     const n = ++counter;
-    await use({ 'x-forwarded-for': `10.${info.workerIndex % 250}.${n >> 8}.${n & 255}` });
+    const network = browserName === 'webkit' ? 11 : 10;
+    await use({ 'x-forwarded-for': `${network}.${info.workerIndex % 250}.${n >> 8}.${n & 255}` });
   },
-  phone: async ({}, use) => {
-    const digits = String(Math.floor(Math.random() * 1e8)).padStart(8, '0');
+  phone: async ({ browserName }, use) => {
+    const random = String(Math.floor(Math.random() * 1e7)).padStart(7, '0');
+    const digits = `${['chromium', 'firefox', 'webkit'].indexOf(browserName)}${random}`;
     await use({
       local: `07${digits.slice(0, 2)} ${digits.slice(2, 5)} ${digits.slice(5)}`,
       full: `+9967${digits}`,

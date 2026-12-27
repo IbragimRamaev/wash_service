@@ -75,17 +75,24 @@ describe.each(pages)('$url', (page) => {
     }, 0);
   });
 
+  it('перед точкой и запятой нет лишнего пробела', () => {
+    const texts = page.dom
+      .querySelectorAll('p, li, dd, td, summary')
+      .map((node) => node.text.replace(/\s+/g, ' '));
+    expect(texts.filter((text) => / [.,;:!?)]/.test(text))).toEqual([]);
+  });
+
   it('canonical на себя и взаимные hreflang', () => {
     if (isError(page)) {
       expect(attr(page, 'link[rel="canonical"]', 'href')).toBeUndefined();
       return;
     }
     expect(attr(page, 'link[rel="canonical"]', 'href')).toBe(siteOrigin + page.url);
-    const read = (target: Page) =>
+    const read = (target: Page): Record<string, string | undefined> =>
       Object.fromEntries(
         target.dom
           .querySelectorAll('link[rel="alternate"]')
-          .map((link) => [link.getAttribute('hreflang'), link.getAttribute('href')]),
+          .map((link) => [link.getAttribute('hreflang') ?? '', link.getAttribute('href')]),
       );
     const links = read(page);
     const ruPath = isKyrgyz ? page.url.slice(3) : page.url;

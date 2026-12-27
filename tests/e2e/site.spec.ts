@@ -21,7 +21,11 @@ test('меню ведёт к разделам и закрывается с кл�
   const isMobile = (viewport?.width ?? 0) < 1024;
   const prices = page
     .getByRole('banner')
-    .getByRole('navigation', { name: isMobile ? 'Меню' : 'Основное меню', includeHidden: true })
+    .getByRole('navigation', {
+      name: isMobile ? 'Меню' : 'Основное меню',
+      exact: true,
+      includeHidden: true,
+    })
     .getByText('Цены');
   if (isMobile) {
     const button = page.locator('[data-menu] summary');

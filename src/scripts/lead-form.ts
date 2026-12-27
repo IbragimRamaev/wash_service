@@ -2,6 +2,7 @@ import { readAttribution } from '@/lib/analytics/attribution.ts';
 import { pageParams, rememberSuccess, track } from '@/lib/analytics/events.ts';
 import { formatPhone, normalizePhone } from '@/lib/leads/phone.ts';
 import type { FieldErrors, LeadErrorCode, LeadResponse } from '@/lib/leads/schema.ts';
+import { session } from './storage.ts';
 
 const REQUEST_TIMEOUT_MS = 25_000;
 const PLACE = 'lead_form';
@@ -128,7 +129,7 @@ export function initLeadForm(): void {
 
     const result = await send(form.action, {
       ...fields,
-      ...readAttribution(sessionStorage, location.search),
+      ...readAttribution(session, location.search),
       key,
       elapsed: String(Math.round(performance.now() - loadedAt)),
     });
@@ -137,7 +138,7 @@ export function initLeadForm(): void {
       showError(result.error, result.fields);
       return;
     }
-    rememberSuccess(sessionStorage, pageParams(PLACE));
+    rememberSuccess(session, pageParams(PLACE));
     location.assign(form.dataset['thanks'] ?? '/spasibo/');
     // Пока открывается «Спасибо», форма остаётся занятой.
     await new Promise((resolve) => setTimeout(resolve, 10_000));

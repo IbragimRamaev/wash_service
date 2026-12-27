@@ -35,8 +35,13 @@ const { t, facts } = pageContext(lang);
   .mobile-bar {
     padding-bottom: calc(0.5rem + env(safe-area-inset-bottom));
   }
-  /* Пока человек печатает, панель не отнимает место у формы и клавиатуры. */
-  :global(body:has(.field:focus)) .mobile-bar {
+  /*
+   * Пока человек работает с формой, панель не отнимает место у неё и у клавиатуры.
+   * Условие с button:active обязательно: иначе панель появится под пальцем в момент нажатия
+   * «Отправить» и перехватит клик.
+   */
+  :global(body:has([data-lead-form]:focus-within)) .mobile-bar,
+  :global(body:has([data-lead-form] button:active)) .mobile-bar {
     display: none;
   }
 </style>
